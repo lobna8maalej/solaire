@@ -1,0 +1,170 @@
+
+.dashboard-contacts {
+  min-height: 100vh;
+  padding: 40px;
+  background: #f5f7fa;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ================================= */
+/* TITRE */
+/* ================================= */
+
+.dashboard-contacts h2 {
+  max-width: 1200px;
+  margin: 0 auto 30px;
+  font-size: 30px;
+  color: #1f2937;
+  font-weight: 700;
+}
+
+/* ================================= */
+/* MESSAGE VIDE / CHARGEMENT */
+/* ================================= */
+
+.dashboard-contacts > p {
+  max-width: 1200px;
+  margin: 20px auto;
+  color: #6b7280;
+  font-size: 16px;
+}
+
+/* ================================= */
+/* LISTE DES CONTACTS */
+/* ================================= */
+
+.contacts-list {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+/* ================================= */
+/* CARTE CONTACT */
+/* ================================= */
+
+.contact-card {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+
+  border: 1px solid #e5e7eb;
+
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* ================================= */
+/* NOM */
+/* ================================= */
+
+.contact-card h3 {
+  margin: 0 0 20px;
+
+  font-size: 21px;
+  color: #1f2937;
+
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+}
+
+/* ================================= */
+/* INFORMATIONS */
+/* ================================= */
+
+.contact-card p {
+  margin: 10px 0;
+
+  color: #4b5563;
+
+  font-size: 15px;
+
+  line-height: 1.6;
+}
+
+.contact-card strong {
+  color: #1f2937;
+}
+
+/* ================================= */
+/* MESSAGE */
+/* ================================= */
+
+.contact-card p:nth-last-of-type(4) {
+  margin-bottom: 3px;
+}
+
+.contact-card p:nth-last-of-type(3) {
+  background: #f9fafb;
+
+  padding: 15px;
+
+  border-radius: 10px;
+
+  color: #374151;
+
+  line-height: 1.7;
+}
+
+/* ================================= */
+/* STATUT */
+/* ================================= */
+
+.contact-card p:last-child {
+  margin-top: 15px;
+}
+
+/* ================================= */
+/* RESPONSIVE TABLETTE */
+/* ================================= */
+
+@media (max-width: 900px) {
+  .dashboard-contacts {
+    padding: 30px 20px;
+  }
+
+  .contacts-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================================= */
+/* RESPONSIVE MOBILE */
+/* ================================= */
+
+@media (max-width: 600px) {
+  .dashboard-contacts {
+    padding: 25px 15px;
+  }
+
+  .dashboard-contacts h2 {
+    font-size: 25px;
+    text-align: center;
+  }
+
+  .contact-card {
+    padding: 20px;
+  }
+
+  .contact-card h3 {
+    font-size: 19px;
+  }
+
+  .contact-card p {
+    font-size: 14px;
+  }
+}
+

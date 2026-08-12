@@ -1,0 +1,155 @@
+/* =========================
+NAVBAR
+========================= */
+
+.navbar {
+
+  width:100%;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  padding:15px 35px;
+
+  background:white;
+
+  box-shadow:
+  0 4px 15px rgba(0,0,0,.10);
+
+  position:sticky;
+
+  top:0;
+
+  z-index:1000;
+
+}
+
+
+/* LOGO */
+
+.navbar h2 {
+
+  margin:0;
+
+  color:#ff9800;
+
+  font-size:25px;
+
+  font-weight:800;
+
+}
+
+
+/* LIENS */
+
+.nav-links {
+
+  display:flex;
+
+  align-items:center;
+
+  gap:12px;
+
+}
+
+
+.nav-links a {
+
+  text-decoration:none;
+
+  color:#0d47a1;
+
+  font-size:14px;
+
+  font-weight:600;
+
+  padding:9px 15px;
+
+  border-radius:20px;
+
+  transition:.3s;
+
+}
+
+
+.nav-links a:hover {
+
+  background:#e3f2fd;
+
+  color:#ff9800;
+
+}
+
+
+/* =========================
+DECONNEXION
+========================= */
+
+.logout-btn {
+
+  border:none;
+
+  padding:9px 16px;
+
+  border-radius:20px;
+
+  background:
+  linear-gradient(45deg,#ff9800,#ffc107);
+
+  color:white;
+
+  font-size:14px;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:.3s;
+
+}
+
+
+.logout-btn:hover {
+
+  transform:translateY(-2px);
+
+  box-shadow:
+  0 6px 15px rgba(255,152,0,.35);
+
+}
+
+
+/* =========================
+MOBILE
+========================= */
+
+@media(max-width:768px){
+
+  .navbar {
+
+    padding:12px 15px;
+
+    flex-direction:column;
+
+    gap:12px;
+
+  }
+
+  .navbar h2 {
+
+    font-size:22px;
+
+  }
+
+  .nav-links {
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+  }
+
+}

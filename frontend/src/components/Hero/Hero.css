@@ -1,0 +1,19 @@
+.hero-buttons{
+    display:flex;
+    gap:20px;
+    margin-top:25px;
+}
+
+.hero-btn{
+    text-decoration:none;
+    background:#f39c12;
+    color:white;
+    padding:12px 25px;
+    border-radius:8px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.hero-btn:hover{
+    background:#d68910;
+}
