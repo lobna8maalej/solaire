@@ -1,9 +1,7 @@
-
 import { Link, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 
 export default function Navbar() {
-
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -11,15 +9,13 @@ export default function Navbar() {
 
     alert("Déconnexion réussie !");
 
-    navigate("/login");
+    navigate("/auth");
   };
 
   return (
     <nav className="navbar">
 
-      <h2>
-        ☀️ Solar Energy
-      </h2>
+      <h2>☀️ Solar Energy</h2>
 
       <div className="nav-links">
 
@@ -48,4 +44,3 @@ export default function Navbar() {
     </nav>
   );
 }
-

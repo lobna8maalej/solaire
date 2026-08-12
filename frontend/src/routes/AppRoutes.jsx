@@ -1,29 +1,46 @@
-
 import { Routes, Route, Navigate } from "react-router-dom";
 
-import Dashboard from "../pages/Dashboard/Dashboard.jsx";
-import DashboardContacts from "../pages/Dashboard/DashboardContacts.jsx";
+import Home from "../pages/Home/Home";
+import Products from "../pages/Products/Products";
+import Quote from "../pages/Quote/Quote";
+import Auth from "../pages/Auth/Auth";
 
-import Home from "../pages/Home/Home.jsx";
-import Products from "../pages/Products/Products.jsx";
-import Quote from "../pages/Quote/Quote.jsx";
-import Appointment from "../pages/Appointment/Appointment.jsx";
+import Dashboard from "../pages/Dashboard/Dashboard";
+import DashboardContacts from "../pages/Dashboard/DashboardContacts";
 
-import PrivateRoute from "./PrivateRoute.jsx";
+
+function PrivateRoute({ children }) {
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    console.log("❌ Aucun token → redirection vers /auth");
+
+    return <Navigate to="/auth" replace />;
+  }
+
+  console.log("✅ Token trouvé → accès autorisé");
+
+  return children;
+}
+
 
 export default function AppRoutes() {
   return (
     <Routes>
+
+      {/* Accueil */}
       <Route
         path="/"
         element={<Home />}
       />
+
+      {/* Auth */}
       <Route
         path="/auth"
-        element={
-          <Navigate to="/" replace />
-        }
+        element={<Auth />}
       />
+
+      {/* Produits */}
       <Route
         path="/products"
         element={
@@ -32,6 +49,8 @@ export default function AppRoutes() {
           </PrivateRoute>
         }
       />
+
+      {/* Devis */}
       <Route
         path="/quote"
         element={
@@ -40,14 +59,8 @@ export default function AppRoutes() {
           </PrivateRoute>
         }
       />
-      <Route
-        path="/appointment"
-        element={
-          <PrivateRoute>
-            <Appointment />
-          </PrivateRoute>
-        }
-      />
+
+      {/* Dashboard */}
       <Route
         path="/dashboard"
         element={
@@ -57,22 +70,22 @@ export default function AppRoutes() {
         }
       />
 
+      {/* Dashboard Contacts */}
       <Route
-        path="/dashboard/contacts"
+        path="/dashboard-contacts"
         element={
           <PrivateRoute>
             <DashboardContacts />
           </PrivateRoute>
         }
       />
+
+      {/* URL inconnue */}
       <Route
         path="*"
-        element={
-          <Navigate to="/" replace />
-        }
+        element={<Navigate to="/products" replace />}
       />
 
     </Routes>
   );
 }
-

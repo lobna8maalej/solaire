@@ -74,7 +74,7 @@ export default function Auth() {
         // ==========================
         // REDIRECTION DASHBOARD
         // ==========================
-        navigate("/dashboard");
+        navigate("/products");
       }
 
       // ==========================

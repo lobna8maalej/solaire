@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import axios from "axios";
 import "./DashboardContacts.css";
@@ -13,9 +12,7 @@ export default function DashboardContacts() {
 
   const fetchContacts = async () => {
     try {
-      // ============================
-      // Récupérer le token du login
-      // ============================
+      // Récupérer le token
       const token = localStorage.getItem("token");
 
       console.log("TOKEN DU LOGIN :", token);
@@ -26,10 +23,7 @@ export default function DashboardContacts() {
         return;
       }
 
-      // ============================
-      // GET /api/contacts
-      // avec le token JWT
-      // ============================
+      // Récupérer les contacts
       const res = await axios.get(
         "http://localhost:3000/api/contacts",
         {
@@ -41,15 +35,13 @@ export default function DashboardContacts() {
 
       console.log("REPONSE CONTACTS :", res.data);
 
-      // ============================
       // Backend :
-      //
       // {
       //   success: true,
       //   count: 6,
       //   data: [...]
       // }
-      // ============================
+
       setContacts(res.data.data || []);
 
     } catch (error) {
@@ -58,16 +50,12 @@ export default function DashboardContacts() {
         error.response?.data || error.message
       );
 
-      // ============================
-      // Token invalide ou expiré
-      // ============================
       if (error.response?.status === 401) {
         alert("Session expirée. Veuillez vous reconnecter.");
 
         localStorage.removeItem("token");
 
-        // Ton Login est à /
-        window.location.href = "/";
+        window.location.href = "/auth";
       }
 
     } finally {
@@ -82,8 +70,10 @@ export default function DashboardContacts() {
 
       {loading ? (
         <p>Chargement...</p>
+
       ) : contacts.length === 0 ? (
         <p>Aucun message reçu.</p>
+
       ) : (
         <div className="contacts-list">
 
@@ -141,8 +131,3 @@ export default function DashboardContacts() {
     </div>
   );
 }
-
-
-
-
-
