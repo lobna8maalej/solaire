@@ -1,20 +1,18 @@
-
-
+# Dependencies
 node_modules/
 
 # Build
-
 dist/
 dist-ssr/
 
 # Environment variables / secrets
-
 .env
 .env.*
 !.env.example
+backend/.env
+frontend/.env
 
 # Logs
-
 logs/
 *.log
 npm-debug.log*
@@ -24,18 +22,14 @@ pnpm-debug.log*
 lerna-debug.log*
 
 # Local files
-
 *.local
 
-# Editor directories and files
-
+# Editor
 .vscode/
 !.vscode/extensions.json
 .idea/
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+
+# OS
+Thumbs.db
 
