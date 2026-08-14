@@ -6,7 +6,7 @@ import Quote from "../pages/Quote/Quote";
 import Auth from "../pages/Auth/Auth";
 
 import Dashboard from "../pages/Dashboard/Dashboard";
-import DashboardContacts from "../pages/Dashboard/DashboardContacts";
+import Appointment from "../pages/Appointment/Appointment";
 
 
 function PrivateRoute({ children }) {
@@ -70,12 +70,12 @@ export default function AppRoutes() {
         }
       />
 
-      {/* Dashboard Contacts */}
+      {/* Rendez-vous */}
       <Route
-        path="/dashboard-contacts"
+        path="/appointments"
         element={
           <PrivateRoute>
-            <DashboardContacts />
+            <Appointment />
           </PrivateRoute>
         }
       />
@@ -83,7 +83,7 @@ export default function AppRoutes() {
       {/* URL inconnue */}
       <Route
         path="*"
-        element={<Navigate to="/products" replace />}
+        element={<Navigate to="/dashboard" replace />}
       />
 
     </Routes>

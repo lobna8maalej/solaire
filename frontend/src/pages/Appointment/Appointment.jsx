@@ -2,150 +2,206 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import "./Appointment.css";
 
+export default function Appointment() {
 
-export default function Appointment(){
+  const [appointments, setAppointments] = useState([]);
+  const [loading, setLoading] = useState(true);
 
 
-const [appointments,setAppointments] = useState([]);
+  useEffect(() => {
+    fetchAppointments();
+  }, []);
 
 
+  const fetchAppointments = async () => {
 
-useEffect(()=>{
+    try {
 
+      const token = localStorage.getItem("token");
 
-axios
-.get("http://localhost:3000/api/appointments")
-.then((res)=>{
+      if (!token) {
+        console.log("❌ Token manquant");
+        setLoading(false);
+        return;
+      }
 
 
-console.log("API RESPONSE :",res.data);
+      const response = await axios.get(
+        "http://localhost:3000/api/appointments",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
 
-// Cas 1 : API retourne directement un tableau
-if(Array.isArray(res.data)){
+      console.log("📅 API APPOINTMENTS :", response.data);
 
-setAppointments(res.data);
 
-}
+      // =========================
+      // CAS 1 : tableau direct
+      // =========================
 
+      if (Array.isArray(response.data)) {
 
-// Cas 2 : API retourne {appointments:[...]}
-else if(Array.isArray(res.data.appointments)){
+        setAppointments(response.data);
 
-setAppointments(res.data.appointments);
+      }
 
-}
 
+      // =========================
+      // CAS 2 : { appointments: [] }
+      // =========================
 
-// Cas 3 : sécurité
-else{
+      else if (Array.isArray(response.data.appointments)) {
 
-setAppointments([]);
+        setAppointments(response.data.appointments);
 
-}
+      }
 
 
-})
+      // =========================
+      // CAS 3 : { data: [] }
+      // =========================
 
+      else if (Array.isArray(response.data.data)) {
 
-.catch((error)=>{
+        setAppointments(response.data.data);
 
-console.log(error);
+      }
 
-});
 
+      // =========================
+      // AUTRE CAS
+      // =========================
 
-},[]);
+      else {
 
+        console.log("⚠️ Format API inconnu :", response.data);
 
+        setAppointments([]);
 
-return (
+      }
 
-<div className="appointment-page">
 
+    } catch (error) {
 
-<h1>
-Liste des rendez-vous
-</h1>
+      console.error(
+        "❌ Erreur récupération rendez-vous :",
+        error.response?.data || error.message
+      );
 
 
-{
+      // Token expiré / invalide
 
-appointments.length === 0 ? (
+      if (error.response?.status === 401) {
 
-<p>
-Aucun rendez-vous trouvé
-</p>
+        localStorage.removeItem("token");
 
-)
+        window.location.href = "/auth";
 
-:
+      }
 
-(
+    } finally {
 
-appointments.map((item)=>(
+      setLoading(false);
 
+    }
 
-<div 
-className="appointment-card"
-key={item._id}
->
+  };
 
 
-<h2>
-{item.customerName}
-</h2>
+  return (
 
+    <div className="appointment-page">
 
-<p>
-📧 {item.email}
-</p>
+      <h1>
+        📅 Liste des rendez-vous
+      </h1>
 
 
-<p>
-📞 {item.phone}
-</p>
+      {loading ? (
 
+        <p>
+          Chargement des rendez-vous...
+        </p>
 
-<p>
-📅 
-{
-new Date(item.appointmentDate)
-.toLocaleDateString()
-}
-</p>
+      ) : appointments.length === 0 ? (
 
+        <p>
+          Aucun rendez-vous trouvé
+        </p>
 
-<p>
-📍 {item.address}
-</p>
+      ) : (
 
+        <div className="appointments-list">
 
-<p>
-💬 {item.message}
-</p>
+          {appointments.map((item) => (
 
+            <div
+              className="appointment-card"
+              key={item._id}
+            >
 
-<p>
-Statut : {item.status}
-</p>
+              <h2>
+                {item.customerName}
+              </h2>
 
 
-</div>
+              <p>
+                📧 {item.email}
+              </p>
 
 
-))
+              <p>
+                📞 {item.phone}
+              </p>
 
-)
 
+              <p>
+                📅{" "}
 
-}
+                {item.appointmentDate
+                  ? new Date(
+                      item.appointmentDate
+                    ).toLocaleDateString()
+                  : "Date non disponible"
+                }
 
+              </p>
 
 
-</div>
+              <p>
+                📍 {item.address}
+              </p>
 
-);
 
+              <p>
+                💬 {item.message}
+              </p>
+
+
+              <p className="appointment-status">
+
+                <strong>
+                  Statut :
+                </strong>{" "}
+
+                {item.status || "Pending"}
+
+              </p>
+
+            </div>
+
+          ))}
+
+        </div>
+
+      )}
+
+    </div>
+
+  );
 
 }
