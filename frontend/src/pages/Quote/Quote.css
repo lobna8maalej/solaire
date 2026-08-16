@@ -1,435 +1,397 @@
-/* ========================= */
-/*        QUOTE FORM          */
-/* ========================= */
+/* ==========================================
+   PAGE DEVIS
+========================================== */
 
-.quote-form {
+.quote-page {
+  min-height: 100vh;
 
-  width: 90%;
-  max-width: 650px;
-
-  margin: 50px auto;
-
-  padding: 45px;
-
+  padding: 50px 20px 60px;
 
   background: linear-gradient(
-    145deg,
+    135deg,
+    #f0fdf4,
     #ffffff,
-    #f7fbff
+    #eff6ff
   );
 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 
-  border-radius: 30px;
+  font-family: Arial, Helvetica, sans-serif;
+}
 
+
+/* ==========================================
+   FORMULAIRE
+========================================== */
+
+.quote-form {
+  width: 100%;
+  max-width: 650px;
+
+  padding: 35px;
+
+  background: #ffffff;
+
+  border-radius: 18px;
 
   box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.10);
 
-  0 20px 50px rgba(0,0,0,0.12);
+  border: 1px solid #e5e7eb;
 
+  display: flex;
+  flex-direction: column;
 
-  position: relative;
-
-  overflow: hidden;
-
-
-  animation: fadeIn .8s ease;
-
+  gap: 16px;
 }
 
 
-
-/* Animation */
-
-@keyframes fadeIn {
-
-from {
-
-opacity:0;
-
-transform:translateY(40px);
-
-}
-
-
-to {
-
-opacity:1;
-
-transform:translateY(0);
-
-}
-
-}
-
-
-
-/* Décoration solaire */
-
-.quote-form::before {
-
-
-content:"☀️";
-
-
-position:absolute;
-
-
-font-size:150px;
-
-
-top:-60px;
-
-
-right:-40px;
-
-
-opacity:.08;
-
-}
-
-
-
-.quote-form::after {
-
-
-content:"";
-
-
-position:absolute;
-
-
-width:200px;
-
-
-height:200px;
-
-
-background:
-
-radial-gradient(
-
-circle,
-
-rgba(255,193,7,.25),
-
-transparent 70%
-
-);
-
-
-bottom:-100px;
-
-
-left:-100px;
-
-
-border-radius:50%;
-
-}
-
-
-
-/* ========================= */
-/*           TITRE            */
-/* ========================= */
-
+/* ==========================================
+   TITRE
+========================================== */
 
 .quote-form h1 {
+  margin: 0;
 
+  text-align: center;
 
-text-align:center;
+  font-size: 30px;
 
+  color: #166534;
 
-font-size:34px;
-
-
-font-weight:800;
-
-
-color:#0d47a1;
-
-
-margin-bottom:15px;
-
-
-position:relative;
-
-
-z-index:2;
-
+  font-weight: 700;
 }
 
 
+/* ==========================================
+   DESCRIPTION
+========================================== */
 
-.quote-form p {
+.quote-form > p {
+  margin: 0 0 10px;
 
+  text-align: center;
 
-text-align:center;
+  color: #64748b;
 
+  font-size: 15px;
 
-color:#666;
-
-
-font-size:16px;
-
-
-margin-bottom:35px;
-
-
-position:relative;
-
-
-z-index:2;
-
+  line-height: 1.6;
 }
 
 
-
-/* ========================= */
-/*          INPUTS             */
-/* ========================= */
-
+/* ==========================================
+   INPUTS
+========================================== */
 
 .quote-form input,
 .quote-form select,
 .quote-form textarea {
+  width: 100%;
 
+  box-sizing: border-box;
 
-width:100%;
+  padding: 14px 16px;
 
+  border: 1px solid #d1d5db;
 
-box-sizing:border-box;
+  border-radius: 10px;
 
+  background: #f9fafb;
 
-padding:16px 20px;
+  color: #1f2937;
 
+  font-size: 15px;
 
-margin-bottom:18px;
+  outline: none;
 
-
-border:none;
-
-
-border-radius:18px;
-
-
-background:#f1f7ff;
-
-
-font-size:15px;
-
-
-color:#333;
-
-
-outline:none;
-
-
-transition:.3s;
-
-
-position:relative;
-
-
-z-index:2;
-
-
-box-shadow:
-
-inset 0 2px 8px rgba(0,0,0,.05);
-
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
 }
 
 
-
-.quote-form input:hover,
-.quote-form select:hover,
-.quote-form textarea:hover {
-
-
-background:white;
-
-
-box-shadow:
-
-0 8px 20px rgba(33,150,243,.15);
-
-}
-
-
-
+/* ==========================================
+   FOCUS
+========================================== */
 
 .quote-form input:focus,
 .quote-form select:focus,
 .quote-form textarea:focus {
+  border-color: #16a34a;
 
+  background: #ffffff;
 
-background:white;
-
-
-border:2px solid #ffb300;
-
-
-box-shadow:
-
-0 0 20px rgba(255,179,0,.35);
-
+  box-shadow:
+    0 0 0 3px rgba(22, 163, 74, 0.12);
 }
 
 
+/* ==========================================
+   PLACEHOLDER
+========================================== */
+
+.quote-form input::placeholder,
+.quote-form textarea::placeholder {
+  color: #9ca3af;
+}
 
 
-/* ========================= */
-/*          SELECT             */
-/* ========================= */
-
+/* ==========================================
+   SELECT
+========================================== */
 
 .quote-form select {
-
-
-cursor:pointer;
-
-
+  cursor: pointer;
 }
 
 
-
-/* ========================= */
-/*          TEXTAREA           */
-/* ========================= */
-
+/* ==========================================
+   TEXTAREA
+========================================== */
 
 .quote-form textarea {
+  min-height: 140px;
 
+  resize: vertical;
 
-height:130px;
-
-
-resize:none;
-
-
+  line-height: 1.6;
 }
 
 
-
-/* ========================= */
-/*          BUTTON             */
-/* ========================= */
-
+/* ==========================================
+   BOUTON DEVIS
+========================================== */
 
 .quote-form button {
+  width: 100%;
 
+  margin-top: 8px;
 
-width:100%;
+  padding: 15px 20px;
 
+  border: none;
 
-padding:17px;
+  border-radius: 10px;
 
+  background: linear-gradient(
+    135deg,
+    #16a34a,
+    #15803d
+  );
 
-border:none;
+  color: white;
 
+  font-size: 16px;
 
-border-radius:50px;
+  font-weight: 700;
 
+  cursor: pointer;
 
-background:
-
-linear-gradient(
-
-45deg,
-
-#ff9800,
-
-#ffc107
-
-);
-
-
-
-color:white;
-
-
-font-size:18px;
-
-
-font-weight:700;
-
-
-cursor:pointer;
-
-
-transition:.4s;
-
-
-position:relative;
-
-
-z-index:2;
-
-
-box-shadow:
-
-0 12px 30px rgba(255,152,0,.35);
-
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
 }
-
-
 
 
 .quote-form button:hover {
+  transform: translateY(-2px);
 
+  box-shadow:
+    0 8px 20px rgba(22, 163, 74, 0.25);
 
-transform:
-
-translateY(-5px);
-
-
-box-shadow:
-
-0 20px 40px rgba(255,152,0,.55);
-
-
+  background: linear-gradient(
+    135deg,
+    #15803d,
+    #166534
+  );
 }
 
 
-
-/* ========================= */
-/*          RESPONSIVE         */
-/* ========================= */
-
-
-@media(max-width:768px){
-
-
-.quote-form {
-
-
-width:85%;
-
-
-padding:30px;
-
-
+.quote-form button:active {
+  transform: translateY(0);
 }
 
 
+/* ==========================================
+   NAVIGATION
+========================================== */
 
-.quote-form h1 {
+.quote-navigation {
+  width: 100%;
 
+  max-width: 850px;
 
-font-size:27px;
+  margin-top: 30px;
 
+  display: flex;
 
+  justify-content: center;
+
+  align-items: stretch;
+
+  gap: 15px;
+
+  flex-wrap: wrap;
 }
 
 
-.quote-form p {
+/* ==========================================
+   BOUTONS NAVIGATION
+========================================== */
 
+.quote-nav-button {
+  min-width: 210px;
 
-font-size:14px;
+  padding: 14px 22px;
 
+  border-radius: 10px;
 
+  text-decoration: none;
+
+  text-align: center;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  color: white;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 
+.quote-nav-button:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ==========================================
+   CONTACT
+========================================== */
+
+.contact-button {
+  background: #0284c7;
+}
+
+
+.contact-button:hover {
+  background: #0369a1;
+}
+
+
+/* ==========================================
+   RENDEZ-VOUS
+========================================== */
+
+.appointment-button {
+  background: #f59e0b;
+}
+
+
+.appointment-button:hover {
+  background: #d97706;
+}
+
+
+/* ==========================================
+   MES DEVIS
+========================================== */
+
+.my-quotes-button {
+  background: #16a34a;
+}
+
+
+.my-quotes-button:hover {
+  background: #15803d;
+}
+
+
+/* ==========================================
+   RESPONSIVE TABLETTE
+========================================== */
+
+@media (max-width: 768px) {
+
+  .quote-page {
+    padding: 35px 15px 50px;
+  }
+
+  .quote-form {
+    padding: 28px 22px;
+  }
+
+  .quote-form h1 {
+    font-size: 25px;
+  }
+
+  .quote-navigation {
+    flex-direction: column;
+
+    max-width: 650px;
+  }
+
+  .quote-nav-button {
+    width: 100%;
+
+    min-width: 0;
+
+    box-sizing: border-box;
+  }
+}
+
+
+/* ==========================================
+   RESPONSIVE MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+
+  .quote-page {
+    padding: 25px 12px 40px;
+  }
+
+  .quote-form {
+    padding: 22px 16px;
+
+    border-radius: 14px;
+  }
+
+  .quote-form h1 {
+    font-size: 22px;
+  }
+
+  .quote-form > p {
+    font-size: 14px;
+  }
+
+  .quote-form input,
+  .quote-form select,
+  .quote-form textarea {
+    padding: 12px 13px;
+
+    font-size: 14px;
+  }
+
+  .quote-form button {
+    padding: 13px;
+
+    font-size: 15px;
+  }
+
+  .quote-nav-button {
+    padding: 13px 15px;
+
+    font-size: 14px;
+  }
 }

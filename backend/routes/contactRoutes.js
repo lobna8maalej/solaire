@@ -12,23 +12,27 @@ const {
 
 const { verifyToken } = require("../middleware/auth");
 
-// Toutes les routes Contact sont privées
-router.use(verifyToken);
 
-// Créer un message
+// ==========================================
+// 📩 ENVOYER UN MESSAGE
+// PUBLIC : PAS DE TOKEN
+// ==========================================
+
 router.post("/", createContact);
 
-// Récupérer tous les messages
-router.get("/", getContacts);
 
-// Récupérer un message par ID
-router.get("/:id", getContactById);
+// ==========================================
+// 🔐 ROUTES ADMIN
+// TOKEN OBLIGATOIRE
+// ==========================================
 
-// Modifier un message
-router.put("/:id", updateContact);
+router.get("/", verifyToken, getContacts);
 
-// Supprimer un message
-router.delete("/:id", deleteContact);
+router.get("/:id", verifyToken, getContactById);
+
+router.put("/:id", verifyToken, updateContact);
+
+router.delete("/:id", verifyToken, deleteContact);
+
 
 module.exports = router;
-

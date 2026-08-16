@@ -1,0 +1,370 @@
+/* ==========================================
+   PAGE MES DEVIS
+========================================== */
+
+.my-quotes {
+  min-height: 100vh;
+
+  padding: 50px 30px;
+
+  background: linear-gradient(
+    135deg,
+    #f8fafc,
+    #eef7f1
+  );
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  box-sizing: border-box;
+}
+
+
+/* ==========================================
+   TITRE PRINCIPAL
+========================================== */
+
+.my-quotes h1 {
+  text-align: center;
+
+  margin: 0 0 40px;
+
+  font-size: 32px;
+
+  color: #1f2937;
+}
+
+
+/* ==========================================
+   CONTENEUR DES DEVIS
+========================================== */
+
+.quote-card {
+  width: 100%;
+
+  max-width: 850px;
+
+  margin: 0 auto 30px;
+
+  padding: 30px;
+
+  background: #ffffff;
+
+  border-radius: 18px;
+
+  border: 1px solid #e5e7eb;
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.07);
+
+  box-sizing: border-box;
+
+  transition: 0.3s ease;
+}
+
+
+.quote-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.10);
+}
+
+
+/* ==========================================
+   TITRE DU DEVIS
+========================================== */
+
+.quote-card h2 {
+  margin: 0 0 25px;
+
+  padding-bottom: 15px;
+
+  border-bottom: 1px solid #e5e7eb;
+
+  color: #f59e0b;
+
+  font-size: 23px;
+}
+
+
+/* ==========================================
+   INFORMATIONS
+========================================== */
+
+.quote-card p {
+  margin: 12px 0;
+
+  color: #374151;
+
+  font-size: 15px;
+
+  line-height: 1.6;
+}
+
+
+.quote-card p strong {
+  color: #111827;
+}
+
+
+/* ==========================================
+   STATUT
+========================================== */
+
+.quote-card p strong {
+  font-weight: 700;
+}
+
+
+/* ==========================================
+   SECTION PAIEMENT
+========================================== */
+
+.payment-section {
+  margin-top: 25px;
+
+  padding: 22px;
+
+  background: #f0fdf4;
+
+  border: 1px solid #bbf7d0;
+
+  border-radius: 14px;
+}
+
+
+/* Message devis accepté */
+
+.payment-info {
+  margin-top: 0 !important;
+
+  color: #15803d !important;
+
+  font-weight: bold;
+
+  font-size: 16px !important;
+}
+
+
+/* Montant */
+
+.payment-section p {
+  color: #374151;
+}
+
+
+.payment-section strong {
+  color: #ea580c;
+
+  font-size: 20px;
+}
+
+
+/* ==========================================
+   BOUTON PAIEMENT
+========================================== */
+
+.payment-button {
+  width: 100%;
+
+  margin-top: 12px;
+
+  padding: 15px 20px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    135deg,
+    #f59e0b,
+    #ea580c
+  );
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+
+.payment-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 18px rgba(234, 88, 12, 0.25);
+}
+
+
+.payment-button:active {
+  transform: translateY(0);
+}
+
+
+/* ==========================================
+   DEVIS EN ATTENTE
+========================================== */
+
+.pending-message {
+  margin-top: 25px !important;
+
+  padding: 15px 18px;
+
+  background: #fff7ed;
+
+  border: 1px solid #fed7aa;
+
+  border-radius: 10px;
+
+  color: #c2410c !important;
+
+  font-weight: 600;
+}
+
+
+/* ==========================================
+   DEVIS REFUSÉ
+========================================== */
+
+.rejected-message {
+  margin-top: 25px !important;
+
+  padding: 15px 18px;
+
+  background: #fff1f2;
+
+  border: 1px solid #fecdd3;
+
+  border-radius: 10px;
+
+  color: #be123c !important;
+
+  font-weight: 600;
+}
+
+
+/* ==========================================
+   DEVIS CONSULTÉ
+========================================== */
+
+.reviewed-message {
+  margin-top: 25px !important;
+
+  padding: 15px 18px;
+
+  background: #eff6ff;
+
+  border: 1px solid #bfdbfe;
+
+  border-radius: 10px;
+
+  color: #1d4ed8 !important;
+
+  font-weight: 600;
+}
+
+
+/* ==========================================
+   AUCUN DEVIs
+========================================== */
+
+.my-quotes > p {
+  max-width: 600px;
+
+  margin: 50px auto;
+
+  padding: 30px;
+
+  text-align: center;
+
+  background: #ffffff;
+
+  border-radius: 15px;
+
+  color: #6b7280;
+
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+
+/* ==========================================
+   CHARGEMENT
+========================================== */
+
+.my-quotes:first-child {
+  text-align: center;
+}
+
+
+/* ==========================================
+   RESPONSIVE TABLETTE
+========================================== */
+
+@media (max-width: 768px) {
+
+  .my-quotes {
+    padding: 35px 20px;
+  }
+
+  .my-quotes h1 {
+    font-size: 27px;
+
+    margin-bottom: 30px;
+  }
+
+  .quote-card {
+    padding: 22px;
+  }
+
+  .quote-card h2 {
+    font-size: 20px;
+  }
+
+}
+
+
+/* ==========================================
+   RESPONSIVE MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+
+  .my-quotes {
+    padding: 25px 12px;
+  }
+
+  .my-quotes h1 {
+    font-size: 24px;
+  }
+
+  .quote-card {
+    padding: 18px;
+
+    border-radius: 14px;
+  }
+
+  .quote-card h2 {
+    font-size: 19px;
+  }
+
+  .quote-card p {
+    font-size: 14px;
+  }
+
+  .payment-section {
+    padding: 18px;
+  }
+
+  .payment-button {
+    font-size: 15px;
+
+    padding: 14px;
+  }
+
+}

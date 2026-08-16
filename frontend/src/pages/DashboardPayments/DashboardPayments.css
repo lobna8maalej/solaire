@@ -1,0 +1,317 @@
+/* ==========================================
+   DASHBOARD PAYMENTS
+========================================== */
+
+.dashboard-payments {
+  min-height: 100vh;
+  padding: 40px;
+  background: #f5f7fa;
+  font-family: Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
+}
+
+
+/* ==========================================
+   TITRE
+========================================== */
+
+.dashboard-payments h1 {
+  margin: 0 0 25px;
+  color: #1f2937;
+  font-size: 32px;
+  text-align: center;
+}
+
+
+/* ==========================================
+   COMPTEUR
+========================================== */
+
+.payments-counter {
+  width: fit-content;
+  margin: 0 auto 30px;
+  padding: 12px 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  color: #374151;
+  font-size: 18px;
+}
+
+.payments-counter strong {
+  color: #f59e0b;
+  font-size: 25px;
+}
+
+
+/* ==========================================
+   CHARGEMENT / MESSAGE VIDE
+========================================== */
+
+.dashboard-payments > p {
+  text-align: center;
+  margin-top: 40px;
+  color: #6b7280;
+  font-size: 18px;
+}
+
+
+/* ==========================================
+   LISTE DES PAIEMENTS
+========================================== */
+
+.payments-list {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(350px, 1fr)
+  );
+  gap: 25px;
+}
+
+
+/* ==========================================
+   CARTE PAIEMENT
+========================================== */
+
+.payment-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  border-left: 6px solid #f59e0b;
+  transition: 0.3s ease;
+}
+
+.payment-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ==========================================
+   CLIENT
+========================================== */
+
+.payment-card h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #111827;
+  font-size: 22px;
+}
+
+
+/* ==========================================
+   INFORMATIONS
+========================================== */
+
+.payment-card p {
+  margin: 10px 0;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+.payment-card strong {
+  color: #1f2937;
+}
+
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.payment-description {
+  padding: 12px;
+  background: #f9fafb;
+  border-radius: 10px;
+  color: #6b7280 !important;
+  font-size: 14px;
+}
+
+
+/* ==========================================
+   STATUT PAYÉ
+========================================== */
+
+.status-paid {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-left: 5px;
+  background: #dcfce7;
+  color: #15803d;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+
+/* ==========================================
+   STATUT EN ATTENTE
+========================================== */
+
+.status-pending {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-left: 5px;
+  background: #fef3c7;
+  color: #b45309;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+
+/* ==========================================
+   STATUT ÉCHEC
+========================================== */
+
+.status-failed {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-left: 5px;
+  background: #fee2e2;
+  color: #b91c1c;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+
+/* ==========================================
+   STATUT REMBOURSÉ
+========================================== */
+
+.status-refunded {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-left: 5px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+
+/* ==========================================
+   ACTIONS
+========================================== */
+
+.payment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+
+/* ==========================================
+   BOUTONS
+========================================== */
+
+.payment-actions button {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 15px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+
+/* ==========================================
+   CONFIRMER
+========================================== */
+
+.accept-btn {
+  background: #16a34a;
+  color: white;
+}
+
+.accept-btn:hover {
+  background: #15803d;
+  transform: scale(1.03);
+}
+
+
+/* ==========================================
+   REFUSER
+========================================== */
+
+.refuse-btn {
+  background: #dc2626;
+  color: white;
+}
+
+.refuse-btn:hover {
+  background: #b91c1c;
+  transform: scale(1.03);
+}
+
+
+/* ==========================================
+   SUPPRIMER
+========================================== */
+
+.delete-btn {
+  background: #374151;
+  color: white;
+}
+
+.delete-btn:hover {
+  background: #111827;
+  transform: scale(1.03);
+}
+
+
+/* ==========================================
+   RESPONSIVE TABLETTE
+========================================== */
+
+@media (max-width: 768px) {
+
+  .dashboard-payments {
+    padding: 25px 15px;
+  }
+
+  .dashboard-payments h1 {
+    font-size: 27px;
+  }
+
+  .payments-list {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-card {
+    padding: 20px;
+  }
+
+}
+
+
+/* ==========================================
+   RESPONSIVE MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+
+  .dashboard-payments {
+    padding: 20px 10px;
+  }
+
+  .dashboard-payments h1 {
+    font-size: 23px;
+  }
+
+  .payment-card h2 {
+    font-size: 19px;
+  }
+
+  .payment-actions {
+    flex-direction: column;
+  }
+
+  .payment-actions button {
+    width: 100%;
+  }
+
+}

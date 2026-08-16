@@ -1,0 +1,300 @@
+/* =========================================================
+   PAGE RENDEZ-VOUS
+========================================================= */
+
+.appointment-page {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #f8fafc 0%,
+    #eef7f0 50%,
+    #fff8e1 100%
+  );
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 50px 20px;
+}
+
+
+/* =========================================================
+   FORMULAIRE
+========================================================= */
+
+.appointment-form {
+  width: 100%;
+  max-width: 650px;
+
+  background: #ffffff;
+
+  padding: 40px;
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.04);
+
+  border: 1px solid #e5e7eb;
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* =========================================================
+   TITRE
+========================================================= */
+
+.appointment-form h1 {
+  margin: 0 0 10px;
+
+  text-align: center;
+
+  font-size: 30px;
+
+  font-weight: 700;
+
+  color: #166534;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.appointment-form > p {
+  text-align: center;
+
+  margin: 0 0 30px;
+
+  color: #64748b;
+
+  font-size: 15px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   LABELS
+========================================================= */
+
+.appointment-form label {
+  margin-bottom: 8px;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  color: #334155;
+}
+
+
+/* =========================================================
+   INPUTS / TEXTAREA
+========================================================= */
+
+.appointment-form input,
+.appointment-form textarea {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 13px 15px;
+
+  margin-bottom: 20px;
+
+  border: 1px solid #cbd5e1;
+
+  border-radius: 10px;
+
+  background: #f8fafc;
+
+  color: #1e293b;
+
+  font-size: 15px;
+
+  outline: none;
+
+  transition: all 0.25s ease;
+}
+
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
+.appointment-form input:focus,
+.appointment-form textarea:focus {
+  border-color: #22c55e;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 0 3px rgba(34, 197, 94, 0.12);
+}
+
+
+/* =========================================================
+   PLACEHOLDER
+========================================================= */
+
+.appointment-form input::placeholder,
+.appointment-form textarea::placeholder {
+  color: #94a3b8;
+}
+
+
+/* =========================================================
+   DATE
+========================================================= */
+
+.appointment-form input[type="date"] {
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   TEXTAREA
+========================================================= */
+
+.appointment-form textarea {
+  min-height: 130px;
+
+  resize: vertical;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   BOUTON
+========================================================= */
+
+.appointment-form button {
+  width: 100%;
+
+  padding: 14px 20px;
+
+  margin-top: 5px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    135deg,
+    #16a34a,
+    #22c55e
+  );
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+
+  box-shadow:
+    0 5px 15px rgba(34, 197, 94, 0.25);
+}
+
+
+/* =========================================================
+   HOVER
+========================================================= */
+
+.appointment-form button:hover {
+  transform: translateY(-2px);
+
+  background: linear-gradient(
+    135deg,
+    #15803d,
+    #16a34a
+  );
+
+  box-shadow:
+    0 8px 20px rgba(34, 197, 94, 0.3);
+}
+
+
+/* =========================================================
+   BOUTON DÉSACTIVÉ
+========================================================= */
+
+.appointment-form button:disabled {
+  opacity: 0.65;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+
+/* =========================================================
+   RESPONSIVE TABLETTE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .appointment-page {
+    padding: 30px 15px;
+  }
+
+  .appointment-form {
+    padding: 30px 25px;
+  }
+
+  .appointment-form h1 {
+    font-size: 26px;
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .appointment-page {
+    padding: 20px 12px;
+  }
+
+  .appointment-form {
+    padding: 25px 18px;
+
+    border-radius: 15px;
+  }
+
+  .appointment-form h1 {
+    font-size: 23px;
+  }
+
+  .appointment-form > p {
+    font-size: 14px;
+  }
+
+  .appointment-form input,
+  .appointment-form textarea {
+    font-size: 14px;
+
+    padding: 12px;
+  }
+
+  .appointment-form button {
+    font-size: 15px;
+
+    padding: 13px;
+  }
+
+}

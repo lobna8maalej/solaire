@@ -12,18 +12,29 @@ export default function DashboardContacts() {
 
   const fetchContacts = async () => {
     try {
-      // Récupérer le token
+      setLoading(true);
+
+      // ==========================================
+      // TOKEN
+      // ==========================================
+
       const token = localStorage.getItem("token");
 
-      console.log("TOKEN DU LOGIN :", token);
+      console.log("🔐 TOKEN DU LOGIN :", token);
 
       if (!token) {
-        alert("Vous devez vous connecter.");
+        console.error("❌ Aucun token trouvé");
+
+        setContacts([]);
         setLoading(false);
+
         return;
       }
 
-      // Récupérer les contacts
+      // ==========================================
+      // API CONTACTS
+      // ==========================================
+
       const res = await axios.get(
         "http://localhost:3000/api/contacts",
         {
@@ -33,29 +44,97 @@ export default function DashboardContacts() {
         }
       );
 
-      console.log("REPONSE CONTACTS :", res.data);
+      console.log(
+        "📩 RÉPONSE COMPLÈTE CONTACTS :",
+        res.data
+      );
 
-      // Backend :
-      // {
-      //   success: true,
-      //   count: 6,
-      //   data: [...]
-      // }
+      // ==========================================
+      // RÉCUPÉRER LE TABLEAU
+      // ==========================================
 
-      setContacts(res.data.data || []);
+      let contactsData = [];
+
+      // Cas :
+      // [ {...}, {...} ]
+
+      if (Array.isArray(res.data)) {
+        contactsData = res.data;
+      }
+
+      // Cas :
+      // { data: [...] }
+
+      else if (
+        Array.isArray(res.data.data)
+      ) {
+        contactsData = res.data.data;
+      }
+
+      // Cas :
+      // { contacts: [...] }
+
+      else if (
+        Array.isArray(res.data.contacts)
+      ) {
+        contactsData = res.data.contacts;
+      }
+
+      // Cas :
+      // { data: { contacts: [...] } }
+
+      else if (
+        res.data.data &&
+        Array.isArray(
+          res.data.data.contacts
+        )
+      ) {
+        contactsData =
+          res.data.data.contacts;
+      }
+
+      console.log(
+        "📩 CONTACTS RÉCUPÉRÉS :",
+        contactsData
+      );
+
+      console.log(
+        "📊 NOMBRE RÉEL DE CONTACTS :",
+        contactsData.length
+      );
+
+      // ==========================================
+      // METTRE À JOUR LE STATE
+      // ==========================================
+
+      setContacts(contactsData);
 
     } catch (error) {
       console.error(
-        "Erreur contacts :",
-        error.response?.data || error.message
+        "❌ ERREUR CONTACTS :",
+        error.response?.data ||
+          error.message
       );
 
-      if (error.response?.status === 401) {
-        alert("Session expirée. Veuillez vous reconnecter.");
+      setContacts([]);
 
-        localStorage.removeItem("token");
+      // ==========================================
+      // ERREUR AUTHENTIFICATION
+      // ==========================================
 
-        window.location.href = "/auth";
+      if (
+        error.response?.status === 401
+      ) {
+        alert(
+          "Session expirée. Veuillez vous reconnecter."
+        );
+
+        localStorage.removeItem(
+          "token"
+        );
+
+        window.location.href =
+          "/auth";
       }
 
     } finally {
@@ -63,69 +142,141 @@ export default function DashboardContacts() {
     }
   };
 
+  // ==========================================
+  // AFFICHAGE
+  // ==========================================
+
   return (
     <div className="dashboard-contacts">
 
-      <h2>📩 Messages de contact</h2>
+      <h2>
+        📩 Messages de contact
+      </h2>
+
+      {/* COMPTEUR */}
+
+      {!loading && (
+        <div className="contacts-counter">
+          <strong>
+            {contacts.length}
+          </strong>{" "}
+          message
+          {contacts.length > 1
+            ? "s"
+            : ""}
+        </div>
+      )}
+
+      {/* CHARGEMENT */}
 
       {loading ? (
-        <p>Chargement...</p>
+        <p>
+          ⏳ Chargement des messages...
+        </p>
 
       ) : contacts.length === 0 ? (
-        <p>Aucun message reçu.</p>
+
+        <p>
+          Aucun message reçu.
+        </p>
 
       ) : (
+
         <div className="contacts-list">
 
-          {contacts.map((contact) => (
-            <div
-              className="contact-card"
-              key={contact._id}
-            >
+          {contacts.map(
+            (contact) => (
 
-              <h3>
-                👤 {contact.fullName || contact.name || "Client"}
-              </h3>
+              <div
+                className="contact-card"
+                key={contact._id}
+              >
 
-              <p>
-                <strong>📧 Email :</strong>{" "}
-                {contact.email || "Non renseigné"}
-              </p>
+                {/* NOM */}
 
-              <p>
-                <strong>📱 Téléphone :</strong>{" "}
-                {contact.phone || "Non renseigné"}
-              </p>
+                <h3>
+                  👤{" "}
+                  {contact.fullName ||
+                    contact.name ||
+                    "Client"}
+                </h3>
 
-              <p>
-                <strong>📌 Sujet :</strong>{" "}
-                {contact.subject || "Non renseigné"}
-              </p>
+                {/* EMAIL */}
 
-              <p>
-                <strong>💬 Message :</strong>
-              </p>
+                <p>
+                  <strong>
+                    📧 Email :
+                  </strong>{" "}
+                  {contact.email ||
+                    "Non renseigné"}
+                </p>
 
-              <p className="contact-message">
-                {contact.message || "Aucun message"}
-              </p>
+                {/* TÉLÉPHONE */}
 
-              <p>
-                <strong>📊 Statut :</strong>{" "}
-                {contact.status || "Non défini"}
-              </p>
+                <p>
+                  <strong>
+                    📱 Téléphone :
+                  </strong>{" "}
+                  {contact.phone ||
+                    "Non renseigné"}
+                </p>
 
-              <p>
-                <strong>📅 Date :</strong>{" "}
-                {contact.createdAt
-                  ? new Date(contact.createdAt).toLocaleDateString("fr-FR")
-                  : "Non disponible"}
-              </p>
+                {/* SUJET */}
 
-            </div>
-          ))}
+                <p>
+                  <strong>
+                    📌 Sujet :
+                  </strong>{" "}
+                  {contact.subject ||
+                    "Non renseigné"}
+                </p>
+
+                {/* MESSAGE */}
+
+                <p>
+                  <strong>
+                    💬 Message :
+                  </strong>
+                </p>
+
+                <p className="contact-message">
+                  {contact.message ||
+                    "Aucun message"}
+                </p>
+
+                {/* STATUT */}
+
+                <p>
+                  <strong>
+                    📊 Statut :
+                  </strong>{" "}
+                  {contact.status ||
+                    "Non défini"}
+                </p>
+
+                {/* DATE */}
+
+                <p>
+                  <strong>
+                    📅 Date :
+                  </strong>{" "}
+
+                  {contact.createdAt
+                    ? new Date(
+                        contact.createdAt
+                      ).toLocaleString(
+                        "fr-FR"
+                      )
+                    : "Non disponible"}
+                </p>
+
+              </div>
+
+            )
+          )}
 
         </div>
+
       )}
 
     </div>

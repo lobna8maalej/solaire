@@ -1,30 +1,79 @@
+
 const express = require("express");
 
 const router = express.Router();
 
 const {
   createPayment,
+  createStripeCheckout,
   getPayments,
   getPaymentById,
   updatePayment,
   deletePayment,
 } = require("../controllers/paymentController");
 
+// ==========================================
+// CRÉER UN PAIEMENT NORMAL
+// ==========================================
 
-// Créer un paiement
-router.post("/", createPayment);
+router.post(
+  "/",
+  createPayment
+);
 
-// Récupérer tous les paiements
-router.get("/", getPayments);
+// ==========================================
+// STRIPE CHECKOUT
+// IMPORTANT : AVANT /:id
+// ==========================================
 
-// Récupérer un paiement par ID
-router.get("/:id", getPaymentById);
+router.post(
+  "/stripe-checkout",
+  createStripeCheckout
+);
 
-// Modifier un paiement
-router.put("/:id", updatePayment);
+// ==========================================
+// RÉCUPÉRER TOUS LES PAIEMENTS
+// ==========================================
 
-// Supprimer un paiement
-router.delete("/:id", deletePayment);
+router.get(
+  "/",
+  getPayments
+);
 
+// ==========================================
+// RÉCUPÉRER UN PAIEMENT PAR ID
+// ==========================================
+
+router.get(
+  "/:id",
+  getPaymentById
+);
+
+// ==========================================
+// MODIFIER UN PAIEMENT
+// ==========================================
+
+router.put(
+  "/:id",
+  updatePayment
+);
+
+// ==========================================
+// SUPPRIMER UN PAIEMENT
+// ==========================================
+
+router.delete(
+  "/:id",
+  deletePayment
+);
 
 module.exports = router;
+
+
+
+
+
+
+
+
+

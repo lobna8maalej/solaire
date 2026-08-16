@@ -1,43 +1,41 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import "./Navbar.css";
 
 export default function Navbar() {
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-
-    alert("Déconnexion réussie !");
-
-    navigate("/auth");
-  };
-
   return (
     <nav className="navbar">
 
-      <h2>☀️ Solar Energy</h2>
+      {/* LOGO */}
+      <h2>
+        ☀️ Solar Energy
+      </h2>
 
+      {/* NAVIGATION */}
       <div className="nav-links">
 
         <Link to="/">
-          Accueil
+          🏠 Accueil
         </Link>
 
         <Link to="/products">
-          Produits
+          ☀️ Produits
         </Link>
 
         <Link to="/quote">
-          Devis
+          📄 Devis
         </Link>
 
-        <button
-          type="button"
-          className="logout-btn"
-          onClick={handleLogout}
-        >
-          Déconnexion
-        </button>
+        <Link to="/my-quotes">
+          📋 Mes devis
+        </Link>
+
+        <Link to="/contact">
+          📩 Contact
+        </Link>
+
+        <Link to="/appointments">
+          📅 Rendez-vous
+        </Link>
 
       </div>
 

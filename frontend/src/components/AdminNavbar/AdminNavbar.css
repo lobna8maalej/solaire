@@ -1,0 +1,46 @@
+.admin-navbar {
+  background: #0f172a;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+
+.logo {
+  margin: 0;
+  color: #facc15;
+  font-size: 24px;
+}
+
+.admin-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.admin-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: .3s;
+}
+
+.admin-links a:hover {
+  color: #facc15;
+}
+
+.logout-btn {
+  border: none;
+  background: #ef4444;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.logout-btn:hover {
+  background: #dc2626;
+}

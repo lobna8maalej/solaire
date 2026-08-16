@@ -1,0 +1,427 @@
+/* ==========================================
+   PAGE PAIEMENT
+========================================== */
+
+.payment-page {
+  min-height: 100vh;
+  padding: 50px 20px;
+  background: linear-gradient(
+    135deg,
+    #f7f9fc,
+    #eef5f1
+  );
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* ==========================================
+   CONTENEUR
+========================================== */
+
+.payment-container {
+  width: 100%;
+  max-width: 700px;
+
+  background: #ffffff;
+
+  padding: 40px;
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.08);
+
+  border: 1px solid #e5e7eb;
+}
+
+
+/* ==========================================
+   TITRE
+========================================== */
+
+.payment-container h1 {
+  text-align: center;
+
+  font-size: 30px;
+
+  margin-bottom: 10px;
+
+  color: #1f2937;
+}
+
+
+.payment-subtitle {
+  text-align: center;
+
+  color: #6b7280;
+
+  margin-bottom: 30px;
+
+  font-size: 16px;
+}
+
+
+/* ==========================================
+   INFORMATIONS DEVIs
+========================================== */
+
+.quote-payment-info {
+  background: #f8fafc;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 12px;
+
+  padding: 22px;
+
+  margin-bottom: 30px;
+}
+
+
+.quote-payment-info h2 {
+  margin-top: 0;
+
+  margin-bottom: 20px;
+
+  color: #1f2937;
+
+  font-size: 21px;
+}
+
+
+.quote-payment-info p {
+  margin: 10px 0;
+
+  color: #374151;
+
+  line-height: 1.6;
+}
+
+
+.quote-payment-info strong {
+  color: #111827;
+}
+
+
+/* ==========================================
+   MONTANT
+========================================== */
+
+.payment-amount {
+  margin-top: 20px;
+
+  padding: 20px;
+
+  background: #fff7ed;
+
+  border: 1px solid #fed7aa;
+
+  border-radius: 12px;
+
+  text-align: center;
+}
+
+
+.payment-amount span {
+  display: block;
+
+  font-size: 15px;
+
+  color: #6b7280;
+
+  margin-bottom: 8px;
+}
+
+
+.payment-amount strong {
+  display: block;
+
+  font-size: 32px;
+
+  color: #ea580c;
+}
+
+
+/* ==========================================
+   FORMULAIRE
+========================================== */
+
+.payment-form {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+
+.payment-form label {
+  font-weight: 600;
+
+  color: #374151;
+
+  margin-bottom: -10px;
+}
+
+
+.payment-form input,
+.payment-form select {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 14px 16px;
+
+  border: 1px solid #d1d5db;
+
+  border-radius: 10px;
+
+  font-size: 15px;
+
+  outline: none;
+
+  transition: 0.2s;
+}
+
+
+.payment-form input:focus,
+.payment-form select:focus {
+  border-color: #f59e0b;
+
+  box-shadow:
+    0 0 0 3px rgba(245, 158, 11, 0.15);
+}
+
+
+/* ==========================================
+   MÉTHODE DE PAIEMENT
+========================================== */
+
+.payment-method-title {
+  margin-top: 10px;
+
+  font-size: 18px;
+
+  color: #1f2937;
+}
+
+
+.payment-methods {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 12px;
+
+  margin-top: 5px;
+}
+
+
+.payment-method {
+  padding: 15px;
+
+  border: 1px solid #d1d5db;
+
+  border-radius: 10px;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  background: #ffffff;
+
+  transition: 0.2s;
+}
+
+
+.payment-method:hover {
+  border-color: #f59e0b;
+
+  background: #fffaf0;
+}
+
+
+.payment-method.active {
+  border-color: #f59e0b;
+
+  background: #fff7ed;
+
+  box-shadow:
+    0 0 0 2px rgba(245, 158, 11, 0.15);
+}
+
+
+/* ==========================================
+   BOUTON PAIEMENT
+========================================== */
+
+.payment-button {
+  width: 100%;
+
+  margin-top: 15px;
+
+  padding: 16px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #f59e0b,
+    #ea580c
+  );
+
+  color: white;
+
+  font-size: 17px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+
+.payment-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 18px rgba(234, 88, 12, 0.25);
+}
+
+
+.payment-button:active {
+  transform: translateY(0);
+}
+
+
+/* ==========================================
+   MESSAGE SÉCURITÉ
+========================================== */
+
+.payment-security {
+  margin-top: 20px;
+
+  padding: 14px;
+
+  border-radius: 10px;
+
+  background: #f0fdf4;
+
+  border: 1px solid #bbf7d0;
+
+  color: #166534;
+
+  text-align: center;
+
+  font-size: 14px;
+}
+
+
+/* ==========================================
+   RETOUR
+========================================== */
+
+.payment-back {
+  display: block;
+
+  margin-top: 20px;
+
+  text-align: center;
+
+  color: #6b7280;
+
+  text-decoration: none;
+
+  font-size: 14px;
+
+  cursor: pointer;
+}
+
+
+.payment-back:hover {
+  color: #ea580c;
+
+  text-decoration: underline;
+}
+
+
+/* ==========================================
+   CHARGEMENT
+========================================== */
+
+.payment-loading {
+  min-height: 100vh;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  font-size: 18px;
+
+  color: #6b7280;
+
+  background: #f8fafc;
+}
+
+
+/* ==========================================
+   ERREUR
+========================================== */
+
+.payment-error {
+  max-width: 600px;
+
+  margin: 80px auto;
+
+  padding: 30px;
+
+  text-align: center;
+
+  background: #fff1f2;
+
+  border: 1px solid #fecdd3;
+
+  border-radius: 15px;
+
+  color: #be123c;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 700px) {
+
+  .payment-page {
+    padding: 25px 15px;
+  }
+
+  .payment-container {
+    padding: 25px 20px;
+  }
+
+  .payment-container h1 {
+    font-size: 25px;
+  }
+
+  .payment-methods {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-amount strong {
+    font-size: 27px;
+  }
+
+}

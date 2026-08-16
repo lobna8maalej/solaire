@@ -1,107 +1,97 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 import "./Appointment.css";
 
 export default function Appointment() {
 
-  const [appointments, setAppointments] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
+  const [form, setForm] = useState({
+    customerName: "",
+    email: "",
+    phone: "",
+    appointmentDate: "",
+    address: "",
+    message: "",
+  });
 
-  useEffect(() => {
-    fetchAppointments();
-  }, []);
+  const [loading, setLoading] = useState(false);
 
+  // ==========================================
+  // MODIFIER LE FORMULAIRE
+  // ==========================================
 
-  const fetchAppointments = async () => {
+  const handleChange = (e) => {
+
+    const { name, value } = e.target;
+
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+  };
+
+  // ==========================================
+  // ENVOYER LE RENDEZ-VOUS
+  // ==========================================
+
+  const handleSubmit = async (e) => {
+
+    e.preventDefault();
 
     try {
 
-      const token = localStorage.getItem("token");
+      setLoading(true);
 
-      if (!token) {
-        console.log("❌ Token manquant");
-        setLoading(false);
-        return;
-      }
-
-
-      const response = await axios.get(
+      const response = await axios.post(
         "http://localhost:3000/api/appointments",
         {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+          customerName: form.customerName,
+          email: form.email,
+          phone: form.phone,
+          appointmentDate: form.appointmentDate,
+          address: form.address,
+          message: form.message,
         }
       );
 
+      console.log(
+        "✅ Rendez-vous enregistré :",
+        response.data
+      );
 
-      console.log("📅 API APPOINTMENTS :", response.data);
+      alert(
+        "✅ Votre demande de rendez-vous a été envoyée avec succès !"
+      );
 
+      // Vider le formulaire
 
-      // =========================
-      // CAS 1 : tableau direct
-      // =========================
+      setForm({
+        customerName: "",
+        email: "",
+        phone: "",
+        appointmentDate: "",
+        address: "",
+        message: "",
+      });
 
-      if (Array.isArray(response.data)) {
+      // Retour vers accueil ou devis
 
-        setAppointments(response.data);
-
-      }
-
-
-      // =========================
-      // CAS 2 : { appointments: [] }
-      // =========================
-
-      else if (Array.isArray(response.data.appointments)) {
-
-        setAppointments(response.data.appointments);
-
-      }
-
-
-      // =========================
-      // CAS 3 : { data: [] }
-      // =========================
-
-      else if (Array.isArray(response.data.data)) {
-
-        setAppointments(response.data.data);
-
-      }
-
-
-      // =========================
-      // AUTRE CAS
-      // =========================
-
-      else {
-
-        console.log("⚠️ Format API inconnu :", response.data);
-
-        setAppointments([]);
-
-      }
-
+      navigate("/quote");
 
     } catch (error) {
 
       console.error(
-        "❌ Erreur récupération rendez-vous :",
-        error.response?.data || error.message
+        "❌ Erreur rendez-vous :",
+        error.response?.data ||
+        error.message
       );
 
-
-      // Token expiré / invalide
-
-      if (error.response?.status === 401) {
-
-        localStorage.removeItem("token");
-
-        window.location.href = "/auth";
-
-      }
+      alert(
+        "❌ Impossible d'envoyer la demande de rendez-vous."
+      );
 
     } finally {
 
@@ -111,94 +101,145 @@ export default function Appointment() {
 
   };
 
+  // ==========================================
+  // AFFICHAGE
+  // ==========================================
 
   return (
 
     <div className="appointment-page">
 
-      <h1>
-        📅 Liste des rendez-vous
-      </h1>
+      <form
+        className="appointment-form"
+        onSubmit={handleSubmit}
+      >
 
+        {/* TITRE */}
 
-      {loading ? (
-
-        <p>
-          Chargement des rendez-vous...
-        </p>
-
-      ) : appointments.length === 0 ? (
+        <h1>
+          📅 Prendre un rendez-vous
+        </h1>
 
         <p>
-          Aucun rendez-vous trouvé
+          Remplissez le formulaire pour
+          programmer un rendez-vous avec
+          Solar Energy.
         </p>
 
-      ) : (
 
-        <div className="appointments-list">
+        {/* NOM */}
 
-          {appointments.map((item) => (
+        <label>
+          👤 Nom complet
+        </label>
 
-            <div
-              className="appointment-card"
-              key={item._id}
-            >
-
-              <h2>
-                {item.customerName}
-              </h2>
-
-
-              <p>
-                📧 {item.email}
-              </p>
+        <input
+          type="text"
+          name="customerName"
+          placeholder="Ex : Lobna Maalej"
+          value={form.customerName}
+          onChange={handleChange}
+          required
+        />
 
 
-              <p>
-                📞 {item.phone}
-              </p>
+        {/* EMAIL */}
+
+        <label>
+          📧 Email
+        </label>
+
+        <input
+          type="email"
+          name="email"
+          placeholder="Ex : lobna@gmail.com"
+          value={form.email}
+          onChange={handleChange}
+          required
+        />
 
 
-              <p>
-                📅{" "}
+        {/* TÉLÉPHONE */}
 
-                {item.appointmentDate
-                  ? new Date(
-                      item.appointmentDate
-                    ).toLocaleDateString()
-                  : "Date non disponible"
-                }
+        <label>
+          📞 Téléphone
+        </label>
 
-              </p>
-
-
-              <p>
-                📍 {item.address}
-              </p>
+        <input
+          type="text"
+          name="phone"
+          placeholder="Ex : 58229886"
+          value={form.phone}
+          onChange={handleChange}
+          required
+        />
 
 
-              <p>
-                💬 {item.message}
-              </p>
+        {/* DATE */}
+
+        <label>
+          📅 Date souhaitée
+        </label>
+
+        <input
+          type="date"
+          name="appointmentDate"
+          value={form.appointmentDate}
+          onChange={handleChange}
+          min={
+            new Date()
+              .toISOString()
+              .split("T")[0]
+          }
+          required
+        />
 
 
-              <p className="appointment-status">
+        {/* ADRESSE */}
 
-                <strong>
-                  Statut :
-                </strong>{" "}
+        <label>
+          📍 Adresse
+        </label>
 
-                {item.status || "Pending"}
+        <input
+          type="text"
+          name="address"
+          placeholder="Ex : Sfax, Tunisie"
+          value={form.address}
+          onChange={handleChange}
+          required
+        />
 
-              </p>
 
-            </div>
+        {/* MESSAGE */}
 
-          ))}
+        <label>
+          💬 Message
+        </label>
 
-        </div>
+        <textarea
+          name="message"
+          placeholder="Ex : Je souhaite prendre un rendez-vous pour discuter de mon installation solaire."
+          value={form.message}
+          onChange={handleChange}
+          rows="6"
+        />
 
-      )}
+
+        {/* BOUTON */}
+
+        <button
+          type="submit"
+          disabled={loading}
+        >
+
+          {loading
+            ? "⏳ Envoi en cours..."
+            : "📅 Demander un rendez-vous"}
+
+        </button>
+
+      </form>
 
     </div>
 

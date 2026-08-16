@@ -3,71 +3,54 @@ import axios from "axios";
 import "./Dashboard.css";
 
 export default function Dashboard() {
-
-  // =========================================
-  // STATISTIQUES
-  // =========================================
+  const [quotes, setQuotes] = useState([]);
 
   const [stats, setStats] = useState({
     users: 0,
-    contacts: 0,
-    appointments: 0,
-    quotes: 0,
     panels: 0,
     batteries: 0,
     inverters: 0,
+    appointments: 0,
+    quotes: 0,
     payments: 0,
+    contacts: 0,
     reviews: 0,
   });
 
+  const [loading, setLoading] = useState(true);
+  const [quotesLoading, setQuotesLoading] = useState(true);
 
-  // =========================================
-  // RENDEZ-VOUS
-  // =========================================
+  const [error, setError] = useState("");
+  const [quotesError, setQuotesError] = useState("");
 
-  const [appointments, setAppointments] = useState([]);
-
-
-  // =========================================
-  // CONTACTS
-  // =========================================
-
-  const [contacts, setContacts] = useState([]);
-
-
-  const [loadingContacts, setLoadingContacts] = useState(true);
-
-
-  // =========================================
-  // CHARGEMENT
-  // =========================================
+  // ==================================================
+  // CHARGEMENT INITIAL
+  // ==================================================
 
   useEffect(() => {
-
     fetchDashboard();
-
-    fetchAppointments();
-
-    fetchContacts();
-
+    fetchQuotes();
   }, []);
 
-
-  // =========================================
-  // STATISTIQUES DASHBOARD
-  // =========================================
+  // ==================================================
+  // RÉCUPÉRER LES STATISTIQUES
+  // ==================================================
 
   const fetchDashboard = async () => {
-
     try {
+      setLoading(true);
+      setError("");
 
       const token = localStorage.getItem("token");
 
+      console.log("🔐 TOKEN :", token);
+
       if (!token) {
-        console.log("❌ Token manquant");
+        setError(
+          "❌ Token manquant. Veuillez vous connecter."
+        );
         return;
       }
-
 
       const response = await axios.get(
         "http://localhost:3000/api/dashboard",
@@ -78,56 +61,85 @@ export default function Dashboard() {
         }
       );
 
-
       console.log(
-        "📊 Données Dashboard :",
+        "📊 DASHBOARD API :",
         response.data
       );
 
+      if (
+        response.data &&
+        response.data.success &&
+        response.data.data
+      ) {
+        const data = response.data.data;
 
-      setStats(response.data.data);
+        setStats({
+          users: data.users || 0,
+          panels: data.panels || 0,
+          batteries: data.batteries || 0,
+          inverters: data.inverters || 0,
+          appointments: data.appointments || 0,
+          quotes: data.quotes || 0,
+          payments: data.payments || 0,
+          contacts: data.contacts || 0,
+          reviews: data.reviews || 0,
+        });
 
-
-    } catch (error) {
-
-      console.error(
-        "❌ Erreur récupération dashboard :",
-        error.response?.data || error.message
-      );
-
-
-      if (error.response?.status === 401) {
-
-        localStorage.removeItem("token");
-
-        window.location.href = "/auth";
-
+        console.log(
+          "✅ STATISTIQUES CHARGÉES :",
+          data
+        );
+      } else {
+        setError(
+          "❌ Format de réponse API incorrect."
+        );
       }
 
-    }
+    } catch (error) {
+      console.error(
+        "❌ ERREUR DASHBOARD :",
+        error.response?.data ||
+          error.message
+      );
 
+      if (error.response?.status === 401) {
+        setError(
+          "❌ Session expirée. Veuillez vous reconnecter."
+        );
+
+        localStorage.removeItem("token");
+      } else {
+        setError(
+          error.response?.data?.message ||
+            "❌ Impossible de récupérer les statistiques."
+        );
+      }
+
+    } finally {
+      setLoading(false);
+    }
   };
 
+  // ==================================================
+  // RÉCUPÉRER LES DEVIS
+  // ==================================================
 
-  // =========================================
-  // RENDEZ-VOUS
-  // =========================================
-
-  const fetchAppointments = async () => {
-
+  const fetchQuotes = async () => {
     try {
+      setQuotesLoading(true);
+      setQuotesError("");
 
       const token = localStorage.getItem("token");
 
-
       if (!token) {
-        console.log("❌ Token manquant");
+        setQuotesError(
+          "❌ Token manquant."
+        );
         return;
       }
 
-
       const response = await axios.get(
-        "http://localhost:3000/api/appointments",
+        "http://localhost:3000/api/quotes",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -135,95 +147,113 @@ export default function Dashboard() {
         }
       );
 
-
       console.log(
-        "📅 Rendez-vous :",
+        "📄 API DEVIS :",
         response.data
       );
 
+      let quotesData = [];
 
-      // Backend peut retourner :
-      // [...]
-      // { appointments: [...] }
-      // { data: [...] }
+      // ==============================================
+      // FORMAT 1
+      // ==============================================
 
       if (Array.isArray(response.data)) {
-
-        setAppointments(response.data);
-
+        quotesData = response.data;
       }
 
-      else if (
-        Array.isArray(response.data.appointments)
-      ) {
-
-        setAppointments(
-          response.data.appointments
-        );
-
-      }
+      // ==============================================
+      // FORMAT 2
+      // { data: [...] }
+      // ==============================================
 
       else if (
         Array.isArray(response.data.data)
       ) {
-
-        setAppointments(
-          response.data.data
-        );
-
+        quotesData = response.data.data;
       }
 
-      else {
+      // ==============================================
+      // FORMAT 3
+      // { quotes: [...] }
+      // ==============================================
 
-        setAppointments([]);
-
+      else if (
+        Array.isArray(response.data.quotes)
+      ) {
+        quotesData = response.data.quotes;
       }
 
+      // ==============================================
+      // FORMAT 4
+      // { data: { quotes: [...] } }
+      // ==============================================
 
-    } catch (error) {
-
-      console.error(
-        "❌ Erreur récupération rendez-vous :",
-        error.response?.data || error.message
-      );
-
-    }
-
-  };
-
-
-  // =========================================
-  // CONTACTS
-  // =========================================
-
-  const fetchContacts = async () => {
-
-    try {
-
-      const token = localStorage.getItem("token");
-
+      else if (
+        response.data.data &&
+        Array.isArray(
+          response.data.data.quotes
+        )
+      ) {
+        quotesData =
+          response.data.data.quotes;
+      }
 
       console.log(
-        "TOKEN DU LOGIN :",
-        token
+        "📄 DEVIS RÉCUPÉRÉS :",
+        quotesData
       );
 
+      console.log(
+        "📊 NOMBRE DE DEVIS :",
+        quotesData.length
+      );
+
+      setQuotes(quotesData);
+
+    } catch (error) {
+      console.error(
+        "❌ ERREUR RÉCUPÉRATION DEVIS :",
+        error.response?.data ||
+          error.message
+      );
+
+      setQuotes([]);
+
+      setQuotesError(
+        error.response?.data?.message ||
+          "❌ Impossible de récupérer les demandes de devis."
+      );
+
+    } finally {
+      setQuotesLoading(false);
+    }
+  };
+
+  // ==================================================
+  // MODIFIER LE STATUT D'UN DEVIS
+  // ==================================================
+
+  const updateQuoteStatus = async (
+    id,
+    status
+  ) => {
+    try {
+      const token =
+        localStorage.getItem("token");
 
       if (!token) {
-
-        console.log(
-          "❌ Token manquant"
+        alert(
+          "❌ Token manquant. Veuillez vous connecter."
         );
-
-        setLoadingContacts(false);
-
         return;
-
       }
 
-
-      const response = await axios.get(
-        "http://localhost:3000/api/contacts",
+      const response = await axios.put(
+        `http://localhost:3000/api/quotes/${id}`,
+        {
+          status: status,
+        },
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -231,382 +261,575 @@ export default function Dashboard() {
         }
       );
 
-
       console.log(
-        "📩 REPONSE CONTACTS :",
+        "✅ STATUT DEVIS MODIFIÉ :",
         response.data
       );
 
+      // ==============================================
+      // MISE À JOUR IMMÉDIATE
+      // ==============================================
 
-      // Ton backend retourne :
-      //
-      // {
-      //   success: true,
-      //   count: 6,
-      //   data: [...]
-      // }
-
-
-      if (Array.isArray(response.data.data)) {
-
-        setContacts(
-          response.data.data
-        );
-
-      }
-
-      else {
-
-        setContacts([]);
-
-      }
-
-
-    } catch (error) {
-
-      console.error(
-        "❌ Erreur contacts :",
-        error.response?.data || error.message
+      setQuotes((prevQuotes) =>
+        prevQuotes.map((quote) =>
+          quote._id === id
+            ? {
+                ...quote,
+                status: status,
+              }
+            : quote
+        )
       );
 
+      // ==============================================
+      // MESSAGE
+      // ==============================================
 
-      if (error.response?.status === 401) {
-
-        localStorage.removeItem("token");
-
-        window.location.href = "/auth";
-
+      if (status === "Reviewed") {
+        alert(
+          "👁️ Demande marquée comme consultée."
+        );
       }
 
-    } finally {
+      if (status === "Approved") {
+        alert(
+          "✅ Devis accepté."
+        );
+      }
 
-      setLoadingContacts(false);
+      if (status === "Rejected") {
+        alert(
+          "❌ Devis refusé."
+        );
+      }
 
+    } catch (error) {
+      console.error(
+        "❌ ERREUR MODIFICATION DEVIS :",
+        error.response?.data ||
+          error.message
+      );
+
+      alert(
+        error.response?.data?.message ||
+          "❌ Impossible de modifier le statut du devis."
+      );
     }
-
   };
 
+  // ==================================================
+  // LABEL STATUT
+  // ==================================================
 
-  // =========================================
+  const getQuoteStatusLabel = (
+    status
+  ) => {
+    switch (status) {
+      case "Pending":
+        return "🟠 En attente";
+
+      case "Reviewed":
+        return "🔵 Demande consultée";
+
+      case "Approved":
+        return "🟢 Acceptée";
+
+      case "Rejected":
+        return "🔴 Refusée";
+
+      default:
+        return "🟠 En attente";
+    }
+  };
+
+  // ==================================================
   // AFFICHAGE
-  // =========================================
+  // ==================================================
 
   return (
-
     <div className="dashboard">
 
+      <div className="dashboard-content">
 
-      {/* =====================================
-          TITRE
-      ===================================== */}
+        {/* ==================================================
+            TITRE
+        ================================================== */}
 
-      <h1>
-        📊 Dashboard
-      </h1>
+        <h1>
+          ☀️ Dashboard Admin
+        </h1>
 
+        {/* ==================================================
+            ERREUR DASHBOARD
+        ================================================== */}
 
-      {/* =====================================
-          STATISTIQUES
-      ===================================== */}
+        {!loading && error && (
+          <div className="error-message">
+            {error}
 
-      <div className="dashboard-stats">
+            <br />
 
+            <button
+              type="button"
+              onClick={fetchDashboard}
+            >
+              🔄 Réessayer
+            </button>
+          </div>
+        )}
 
-        <div className="stat-card">
-          <h3>👥 Utilisateurs</h3>
-          <p>{stats.users}</p>
-        </div>
+        {/* ==================================================
+            STATISTIQUES
+        ================================================== */}
 
+        {loading ? (
 
-        <div className="stat-card">
-          <h3>📩 Contacts</h3>
-          <p>{stats.contacts}</p>
-        </div>
-
-
-        <div className="stat-card">
-          <h3>📅 Rendez-vous</h3>
-          <p>{stats.appointments}</p>
-        </div>
-
-
-        <div className="stat-card">
-          <h3>📋 Devis</h3>
-          <p>{stats.quotes}</p>
-        </div>
-
-
-        <div className="stat-card">
-          <h3>☀️ Panneaux</h3>
-          <p>{stats.panels}</p>
-        </div>
-
-
-        <div className="stat-card">
-          <h3>🔋 Batteries</h3>
-          <p>{stats.batteries}</p>
-        </div>
-
-
-        <div className="stat-card">
-          <h3>⚡ Onduleurs</h3>
-          <p>{stats.inverters}</p>
-        </div>
-
-
-        <div className="stat-card">
-          <h3>💳 Paiements</h3>
-          <p>{stats.payments}</p>
-        </div>
-
-
-        <div className="stat-card">
-          <h3>⭐ Avis</h3>
-          <p>{stats.reviews}</p>
-        </div>
-
-
-      </div>
-
-
-
-      {/* =====================================
-          RENDEZ-VOUS
-      ===================================== */}
-
-      <div className="appointments-section">
-
-        <h2>
-          📅 Rendez-vous
-        </h2>
-
-
-        {appointments.length === 0 ? (
-
-          <p>
-            Aucun rendez-vous trouvé.
+          <p className="loading-message">
+            ⏳ Chargement des statistiques...
           </p>
 
-        ) : (
+        ) : !error ? (
 
-          <div className="appointments-list">
+          <div className="stats-container">
 
-            {appointments.map((item) => (
+            {/* USERS */}
 
-              <div
-                className="appointment-card"
-                key={item._id}
-              >
+            <div className="stat-card">
+              <h3>
+                👥 Utilisateurs
+              </h3>
 
-                <h3>
-                  {item.customerName}
-                </h3>
+              <p>
+                {stats.users}
+              </p>
+            </div>
 
+            {/* PANNEAUX */}
 
-                <p>
-                  📧 {item.email}
-                </p>
+            <div className="stat-card">
+              <h3>
+                ☀️ Panneaux
+              </h3>
 
+              <p>
+                {stats.panels}
+              </p>
+            </div>
 
-                <p>
-                  📞 {item.phone}
-                </p>
+            {/* BATTERIES */}
 
+            <div className="stat-card">
+              <h3>
+                🔋 Batteries
+              </h3>
 
-                <p>
-                  📅{" "}
+              <p>
+                {stats.batteries}
+              </p>
+            </div>
 
-                  {item.appointmentDate
+            {/* ONDULEURS */}
 
-                    ? new Date(
-                        item.appointmentDate
-                      ).toLocaleDateString("fr-FR")
+            <div className="stat-card">
+              <h3>
+                ⚡ Onduleurs
+              </h3>
 
-                    : "Date non disponible"
+              <p>
+                {stats.inverters}
+              </p>
+            </div>
 
-                  }
+            {/* RENDEZ-VOUS */}
 
-                </p>
+            <div className="stat-card">
+              <h3>
+                📅 Rendez-vous
+              </h3>
 
+              <p>
+                {stats.appointments}
+              </p>
+            </div>
 
-                <p>
-                  📍 {item.address}
-                </p>
+            {/* DEVIS */}
 
+            <div className="stat-card">
+              <h3>
+                📄 Demandes de devis
+              </h3>
 
-                <p>
-                  💬 {item.message}
-                </p>
+              <p>
+                {stats.quotes}
+              </p>
+            </div>
 
+            {/* PAIEMENTS */}
 
-                <p>
+            <div className="stat-card">
+              <h3>
+                💳 Paiements
+              </h3>
 
-                  <strong>
-                    Statut :
-                  </strong>{" "}
+              <p>
+                {stats.payments}
+              </p>
+            </div>
 
-                  {item.status || "Pending"}
+            {/* CONTACTS */}
 
-                </p>
+            <div className="stat-card">
+              <h3>
+                📩 Contacts
+              </h3>
 
+              <p>
+                {stats.contacts}
+              </p>
+            </div>
 
-              </div>
+            {/* AVIS */}
 
-            ))}
+            <div className="stat-card">
+              <h3>
+                ⭐ Avis
+              </h3>
+
+              <p>
+                {stats.reviews}
+              </p>
+            </div>
 
           </div>
 
-        )}
+        ) : null}
 
-      </div>
+        {/* ==================================================
+            DEMANDES DE DEVIS
+        ================================================== */}
 
+        <div className="quotes-section">
 
+          <h2>
+            📋 Demandes de devis reçues
+          </h2>
 
-      {/* =====================================
-          CONTACTS
-      ===================================== */}
+          {/* CHARGEMENT */}
 
-      <div className="contacts-section">
+          {quotesLoading && (
+            <p className="loading-message">
+              ⏳ Chargement des demandes de devis...
+            </p>
+          )}
 
-        <h2>
-          📩 Messages de contact
-        </h2>
+          {/* ERREUR */}
 
+          {!quotesLoading &&
+            quotesError && (
+              <div className="error-message">
 
-        {loadingContacts ? (
+                {quotesError}
 
-          <p>
-            Chargement des contacts...
-          </p>
+                <br />
 
-        ) : contacts.length === 0 ? (
+                <button
+                  type="button"
+                  onClick={fetchQuotes}
+                >
+                  🔄 Réessayer
+                </button>
 
-          <p>
-            Aucun message reçu.
-          </p>
+              </div>
+            )}
 
-        ) : (
+          {/* AUCUN DEVIS */}
 
-          <div className="contacts-list">
+          {!quotesLoading &&
+            !quotesError &&
+            quotes.length === 0 && (
 
-            {contacts.map((contact) => (
+              <p className="empty-message">
+                📭 Aucune demande de devis pour le moment.
+              </p>
 
-              <div
-                className="contact-card"
-                key={contact._id}
-              >
+            )}
 
+          {/* LISTE DES DEVIS */}
 
-                <h3>
-                  👤{" "}
+          {!quotesLoading &&
+            !quotesError &&
+            quotes.length > 0 && (
 
-                  {
-                    contact.fullName ||
-                    contact.name ||
-                    "Client"
-                  }
+              <div className="quotes-list">
 
-                </h3>
+                {quotes.map((quote) => (
 
+                  <div
+                    className="quote-card"
+                    key={quote._id}
+                  >
 
-                <p>
+                    {/* NOM */}
 
-                  <strong>
-                    📧 Email :
-                  </strong>{" "}
+                    <h3>
+                      👤{" "}
+                      {quote.customerName ||
+                        quote.name ||
+                        "Client inconnu"}
+                    </h3>
 
-                  {contact.email ||
-                    "Non renseigné"}
+                    {/* EMAIL */}
 
-                </p>
+                    <p>
+                      📧{" "}
+                      <strong>
+                        Email :
+                      </strong>{" "}
 
+                      {quote.email ||
+                        "Non renseigné"}
+                    </p>
 
-                <p>
+                    {/* TÉLÉPHONE */}
 
-                  <strong>
-                    📱 Téléphone :
-                  </strong>{" "}
+                    <p>
+                      📞{" "}
+                      <strong>
+                        Téléphone :
+                      </strong>{" "}
 
-                  {contact.phone ||
-                    "Non renseigné"}
+                      {quote.phone ||
+                        "Non renseigné"}
+                    </p>
 
-                </p>
+                    {/* ADRESSE */}
 
+                    <p>
+                      📍{" "}
+                      <strong>
+                        Adresse :
+                      </strong>{" "}
 
-                <p>
+                      {quote.address ||
+                        "Non renseignée"}
+                    </p>
 
-                  <strong>
-                    📌 Sujet :
-                  </strong>{" "}
+                    {/* INSTALLATION */}
 
-                  {contact.subject ||
-                    "Non renseigné"}
+                    <p>
+                      🏠{" "}
+                      <strong>
+                        Installation :
+                      </strong>{" "}
 
-                </p>
+                      {quote.serviceType ||
+                        "Non renseignée"}
+                    </p>
 
+                    {/* CONSOMMATION */}
 
-                <p>
+                    <p>
+                      ⚡{" "}
+                      <strong>
+                        Consommation :
+                      </strong>{" "}
 
-                  <strong>
-                    💬 Message :
-                  </strong>
+                      {quote.estimatedConsumption !==
+                        undefined &&
+                      quote.estimatedConsumption !==
+                        null &&
+                      quote.estimatedConsumption !== ""
+                        ? `${quote.estimatedConsumption} kWh`
+                        : "Non renseignée"}
+                    </p>
 
-                </p>
+                    {/* BUDGET */}
 
+                    <p>
+                      💰{" "}
+                      <strong>
+                        Budget :
+                      </strong>{" "}
 
-                <p className="contact-message">
+                      {quote.budget !==
+                        undefined &&
+                      quote.budget !==
+                        null &&
+                      quote.budget !== ""
+                        ? `${quote.budget} DT`
+                        : "Non renseigné"}
+                    </p>
 
-                  {contact.message ||
-                    "Aucun message"}
+                    {/* MESSAGE */}
 
-                </p>
+                    <p>
+                      💬{" "}
+                      <strong>
+                        Message :
+                      </strong>{" "}
 
+                      {quote.message ||
+                        "Aucun message"}
+                    </p>
 
-                <p>
+                    {/* DATE */}
 
-                  <strong>
-                    📊 Statut :
-                  </strong>{" "}
+                    <p>
+                      📅{" "}
+                      <strong>
+                        Date :
+                      </strong>{" "}
 
-                  {contact.status ||
-                    "Non défini"}
+                      {quote.createdAt
+                        ? new Date(
+                            quote.createdAt
+                          ).toLocaleString(
+                            "fr-FR"
+                          )
+                        : "Date inconnue"}
+                    </p>
 
-                </p>
+                    {/* STATUT */}
 
+                    <div
+                      className={`quote-status ${
+                        quote.status
+                          ? quote.status.toLowerCase()
+                          : "pending"
+                      }`}
+                    >
+                      {getQuoteStatusLabel(
+                        quote.status
+                      )}
+                    </div>
 
-                <p>
+                    {/* ACTIONS */}
 
-                  <strong>
-                    📅 Date :
-                  </strong>{" "}
+                    <div className="quote-actions">
 
-                  {contact.createdAt
+                      {/* PENDING */}
 
-                    ? new Date(
-                        contact.createdAt
-                      ).toLocaleDateString("fr-FR")
+                      {(!quote.status ||
+                        quote.status ===
+                          "Pending") && (
+                        <>
 
-                    : "Non disponible"
+                          <button
+                            type="button"
+                            className="review-btn"
+                            onClick={() =>
+                              updateQuoteStatus(
+                                quote._id,
+                                "Reviewed"
+                              )
+                            }
+                          >
+                            👁️ Consultée
+                          </button>
 
-                  }
+                          <button
+                            type="button"
+                            className="accept-btn"
+                            onClick={() =>
+                              updateQuoteStatus(
+                                quote._id,
+                                "Approved"
+                              )
+                            }
+                          >
+                            ✅ Accepter
+                          </button>
 
-                </p>
+                          <button
+                            type="button"
+                            className="reject-btn"
+                            onClick={() =>
+                              updateQuoteStatus(
+                                quote._id,
+                                "Rejected"
+                              )
+                            }
+                          >
+                            ❌ Refuser
+                          </button>
 
+                        </>
+                      )}
+
+                      {/* REVIEWED */}
+
+                      {quote.status ===
+                        "Reviewed" && (
+                        <>
+
+                          <button
+                            type="button"
+                            className="accept-btn"
+                            onClick={() =>
+                              updateQuoteStatus(
+                                quote._id,
+                                "Approved"
+                              )
+                            }
+                          >
+                            ✅ Accepter
+                          </button>
+
+                          <button
+                            type="button"
+                            className="reject-btn"
+                            onClick={() =>
+                              updateQuoteStatus(
+                                quote._id,
+                                "Rejected"
+                              )
+                            }
+                          >
+                            ❌ Refuser
+                          </button>
+
+                        </>
+                      )}
+
+                      {/* APPROVED */}
+
+                      {quote.status ===
+                        "Approved" && (
+                        <div className="approved-message">
+
+                          🟢 Devis accepté
+
+                          <p>
+                            💳 Le client peut maintenant
+                            effectuer son paiement.
+                          </p>
+
+                        </div>
+                      )}
+
+                      {/* REJECTED */}
+
+                      {quote.status ===
+                        "Rejected" && (
+                        <div className="rejected-message">
+                          🔴 Devis refusé
+                        </div>
+                      )}
+
+                    </div>
+
+                  </div>
+
+                ))}
 
               </div>
 
-            ))}
+            )}
 
-          </div>
-
-        )}
+        </div>
 
       </div>
-
 
     </div>
-
   );
-
 }
-

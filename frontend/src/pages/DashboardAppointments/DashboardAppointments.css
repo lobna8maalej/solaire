@@ -1,0 +1,222 @@
+/* ==========================================
+   PAGE DASHBOARD RENDEZ-VOUS
+========================================== */
+
+.dashboard-appointments {
+  min-height: 100vh;
+  padding: 40px;
+  background: #f5f7fa;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   TITRE
+========================================== */
+
+.dashboard-appointments h1 {
+  margin: 0 0 30px;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+/* ==========================================
+   MESSAGE CHARGEMENT / VIDE
+========================================== */
+
+.dashboard-appointments > p {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 18px;
+  color: #6b7280;
+}
+
+/* ==========================================
+   LISTE DES RENDEZ-VOUS
+========================================== */
+
+.appointments-list {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+/* ==========================================
+   CARTE RENDEZ-VOUS
+========================================== */
+
+.appointment-card {
+  background: #ffffff;
+
+  padding: 25px;
+
+  border-radius: 15px;
+
+  border: 1px solid #e5e7eb;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* ==========================================
+   HOVER CARTE
+========================================== */
+
+.appointment-card:hover {
+  transform: translateY(-4px);
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* ==========================================
+   NOM
+========================================== */
+
+.appointment-card h3 {
+  margin: 0 0 20px;
+
+  padding-bottom: 15px;
+
+  border-bottom: 1px solid #e5e7eb;
+
+  font-size: 21px;
+
+  color: #111827;
+}
+
+/* ==========================================
+   INFORMATIONS
+========================================== */
+
+.appointment-card p {
+  margin: 12px 0;
+
+  line-height: 1.6;
+
+  font-size: 15px;
+
+  color: #4b5563;
+}
+
+.appointment-card p strong {
+  color: #1f2937;
+}
+
+/* ==========================================
+   STATUT
+========================================== */
+
+.appointment-status {
+  display: inline-block;
+
+  margin-top: 15px;
+
+  padding: 8px 15px;
+
+  border-radius: 20px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+/* ==========================================
+   STATUT PENDING
+========================================== */
+
+.appointment-status.pending {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}
+
+/* ==========================================
+   STATUT CONFIRMED
+========================================== */
+
+.appointment-status.confirmed {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+/* ==========================================
+   STATUT REJECTED
+========================================== */
+
+.appointment-status.rejected {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+/* ==========================================
+   STATUT CANCELLED
+========================================== */
+
+.appointment-status.cancelled {
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+/* ==========================================
+   RESPONSIVE TABLETTE
+========================================== */
+
+@media (max-width: 900px) {
+
+  .appointments-list {
+    grid-template-columns: 1fr;
+    max-width: 700px;
+  }
+
+  .dashboard-appointments {
+    padding: 30px 20px;
+  }
+
+}
+
+/* ==========================================
+   RESPONSIVE MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+  .dashboard-appointments {
+    padding: 20px 15px;
+  }
+
+  .dashboard-appointments h1 {
+    font-size: 26px;
+    margin-bottom: 25px;
+  }
+
+  .appointment-card {
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  .appointment-card h3 {
+    font-size: 19px;
+  }
+
+  .appointment-card p {
+    font-size: 14px;
+  }
+
+  .appointment-status {
+    font-size: 13px;
+    padding: 7px 12px;
+  }
+
+}

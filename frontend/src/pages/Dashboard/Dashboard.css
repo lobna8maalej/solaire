@@ -1,465 +1,565 @@
-/* =========================================
-   DASHBOARD
-========================================= */
+/* =========================================================
+   DASHBOARD ADMIN
+========================================================= */
 
 .dashboard {
   min-height: 100vh;
-  width: 100%;
-  padding: 40px;
-  box-sizing: border-box;
-
   background: #f5f7fa;
-
-  font-family: Arial, Helvetica, sans-serif;
-  color: #1f2937;
+  padding: 30px;
+  box-sizing: border-box;
 }
 
+/* =========================================================
+   CONTENU
+========================================================= */
 
-/* =========================================
-   TITRE PRINCIPAL
-========================================= */
+.dashboard-content {
+  max-width: 1400px;
+  margin: 0 auto;
+}
 
-.dashboard > h1 {
-  margin: 0 0 35px;
+/* =========================================================
+   TITRE
+========================================================= */
 
+.dashboard-content h1 {
+  text-align: center;
   font-size: 32px;
   font-weight: 700;
-
+  margin-bottom: 35px;
   color: #1f2937;
 }
 
-
-/* =========================================
+/* =========================================================
    STATISTIQUES
-========================================= */
+========================================================= */
 
-.dashboard-stats {
+.stats-container {
   display: grid;
-
   grid-template-columns: repeat(3, 1fr);
-
   gap: 22px;
-
-  margin-bottom: 50px;
+  margin-bottom: 45px;
 }
 
-
-/* =========================================
+/* =========================================================
    CARTE STATISTIQUE
-========================================= */
+========================================================= */
 
 .stat-card {
-  min-height: 130px;
-
-  padding: 24px;
-
-  box-sizing: border-box;
-
   background: #ffffff;
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
 
-  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 
-  border-left: 5px solid #f5b400;
-
-  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  border: 1px solid #e5e7eb;
 
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
-
 
 .stat-card:hover {
   transform: translateY(-5px);
 
   box-shadow:
-    0 10px 25px rgba(0, 0, 0, 0.12);
+    0 8px 25px rgba(0, 0, 0, 0.12);
 }
 
-
-/* Titre */
+/* =========================================================
+   TITRE STAT
+========================================================= */
 
 .stat-card h3 {
-  margin: 0 0 12px;
+  margin: 0 0 15px;
 
   font-size: 17px;
-  font-weight: 600;
 
-  color: #4b5563;
+  color: #374151;
+
+  font-weight: 600;
 }
 
-
-/* Nombre */
+/* =========================================================
+   VALEUR STAT
+========================================================= */
 
 .stat-card p {
   margin: 0;
 
-  font-size: 32px;
+  font-size: 38px;
+
   font-weight: 700;
 
-  color: #111827;
+  color: #f59e0b;
 }
 
+/* =========================================================
+   SECTION DEVIS
+========================================================= */
 
-/* =========================================
-   SECTIONS
-========================================= */
+.quotes-section {
+  background: #ffffff;
 
-.appointments-section,
-.contacts-section {
-  width: 100%;
+  padding: 30px;
 
-  margin-top: 35px;
-  margin-bottom: 50px;
+  border-radius: 18px;
+
+  box-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.08);
+
+  border: 1px solid #e5e7eb;
 }
 
+/* =========================================================
+   TITRE DEVIS
+========================================================= */
 
-/* =========================================
-   TITRES DES SECTIONS
-========================================= */
+.quotes-section h2 {
+  margin-top: 0;
 
-.appointments-section h2,
-.contacts-section h2 {
-  margin: 0 0 25px;
+  margin-bottom: 30px;
 
-  font-size: 27px;
-  font-weight: 700;
+  font-size: 25px;
 
   color: #1f2937;
+
+  border-bottom: 2px solid #f59e0b;
+
+  padding-bottom: 12px;
 }
 
+/* =========================================================
+   LISTE DES DEVIS
+========================================================= */
 
-/* =========================================
-   LISTE RENDEZ-VOUS
-========================================= */
-
-.appointments-list {
+.quotes-list {
   display: grid;
 
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
 
   gap: 25px;
 }
 
+/* =========================================================
+   CARTE DEVIS
+========================================================= */
 
-/* =========================================
-   CARTE RENDEZ-VOUS
-========================================= */
+.quote-card {
+  background: #f9fafb;
 
-.appointment-card {
-  background: #ffffff;
+  border: 1px solid #e5e7eb;
+
+  border-radius: 15px;
 
   padding: 25px;
 
-  box-sizing: border-box;
-
-  border-radius: 16px;
-
-  border-top: 5px solid #f5b400;
-
-  box-shadow:
-    0 5px 18px rgba(0, 0, 0, 0.07);
-
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-
-.appointment-card:hover {
-  transform: translateY(-5px);
+.quote-card:hover {
+  transform: translateY(-3px);
 
   box-shadow:
-    0 10px 25px rgba(0, 0, 0, 0.12);
+    0 7px 20px rgba(0, 0, 0, 0.09);
 }
 
+/* =========================================================
+   NOM CLIENT
+========================================================= */
 
-/* =========================================
-   NOM CLIENT RENDEZ-VOUS
-========================================= */
+.quote-card h3 {
+  margin-top: 0;
 
-.appointment-card h3 {
-  margin: 0 0 20px;
+  margin-bottom: 20px;
 
   font-size: 21px;
-  font-weight: 700;
 
-  color: #1f2937;
+  color: #111827;
+
+  padding-bottom: 12px;
+
+  border-bottom: 1px solid #e5e7eb;
 }
 
+/* =========================================================
+   INFORMATIONS DEVIS
+========================================================= */
 
-/* =========================================
-   INFORMATIONS RENDEZ-VOUS
-========================================= */
-
-.appointment-card p {
+.quote-card p {
   margin: 10px 0;
-
-  font-size: 15px;
 
   line-height: 1.6;
 
   color: #4b5563;
+
+  font-size: 15px;
+
+  word-break: break-word;
 }
 
+.quote-card p strong {
+  color: #1f2937;
+}
 
-/* =========================================
-   STATUT RENDEZ-VOUS
-========================================= */
+/* =========================================================
+   STATUT
+========================================================= */
 
-.appointment-card p:last-child {
-  margin-top: 20px;
+.quote-status {
+  display: inline-block;
 
-  padding-top: 15px;
+  margin-top: 18px;
 
-  border-top: 1px solid #e5e7eb;
+  margin-bottom: 18px;
+
+  padding: 9px 16px;
+
+  border-radius: 25px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+/* =========================================================
+   STATUT PENDING
+========================================================= */
+
+.quote-status.pending {
+  background: #fff7ed;
+
+  color: #c2410c;
+
+  border: 1px solid #fed7aa;
+}
+
+/* =========================================================
+   STATUT REVIEWED
+========================================================= */
+
+.quote-status.reviewed {
+  background: #eff6ff;
+
+  color: #1d4ed8;
+
+  border: 1px solid #bfdbfe;
+}
+
+/* =========================================================
+   STATUT APPROVED
+========================================================= */
+
+.quote-status.approved {
+  background: #f0fdf4;
+
+  color: #15803d;
+
+  border: 1px solid #bbf7d0;
+}
+
+/* =========================================================
+   STATUT REJECTED
+========================================================= */
+
+.quote-status.rejected {
+  background: #fef2f2;
+
+  color: #b91c1c;
+
+  border: 1px solid #fecaca;
+}
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.quote-actions {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 10px;
+}
+
+/* =========================================================
+   BOUTONS
+========================================================= */
+
+.quote-actions button {
+  border: none;
+
+  border-radius: 8px;
+
+  padding: 11px 15px;
+
+  font-size: 14px;
 
   font-weight: 600;
 
-  color: #d99000;
-}
-
-
-/* =========================================
-   CONTACTS
-========================================= */
-
-.contacts-list {
-  display: grid;
-
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-
-  gap: 25px;
-}
-
-
-/* =========================================
-   CARTE CONTACT
-========================================= */
-
-.contact-card {
-  background: #ffffff;
-
-  padding: 25px;
-
-  box-sizing: border-box;
-
-  border-radius: 16px;
-
-  border-top: 5px solid #2563eb;
-
-  box-shadow:
-    0 5px 18px rgba(0, 0, 0, 0.07);
+  cursor: pointer;
 
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+    transform 0.2s ease,
+    opacity 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
+.quote-actions button:hover {
+  transform: translateY(-2px);
 
-.contact-card:hover {
-  transform: translateY(-5px);
+  opacity: 0.92;
 
   box-shadow:
-    0 10px 25px rgba(0, 0, 0, 0.12);
+    0 4px 10px rgba(0, 0, 0, 0.12);
 }
 
-
-/* =========================================
-   NOM CONTACT
-========================================= */
-
-.contact-card h3 {
-  margin: 0 0 20px;
-
-  font-size: 21px;
-  font-weight: 700;
-
-  color: #1f2937;
+.quote-actions button:active {
+  transform: translateY(0);
 }
 
+/* =========================================================
+   BOUTON CONSULTÉE
+========================================================= */
 
-/* =========================================
-   INFORMATIONS CONTACT
-========================================= */
+.review-btn {
+  background: #3b82f6;
 
-.contact-card p {
-  margin: 10px 0;
-
-  font-size: 15px;
-
-  line-height: 1.6;
-
-  color: #4b5563;
+  color: white;
 }
 
+/* =========================================================
+   BOUTON ACCEPTER
+========================================================= */
 
-/* =========================================
-   MESSAGE CONTACT
-========================================= */
+.accept-btn {
+  background: #22c55e;
 
-.contact-message {
-  margin-top: 8px !important;
+  color: white;
+}
+
+/* =========================================================
+   BOUTON REFUSER
+========================================================= */
+
+.reject-btn {
+  background: #ef4444;
+
+  color: white;
+}
+
+/* =========================================================
+   MESSAGE DEVIS ACCEPTÉ
+========================================================= */
+
+.approved-message {
+  width: 100%;
+
+  background: #f0fdf4;
+
+  border: 1px solid #bbf7d0;
+
+  color: #15803d;
 
   padding: 15px;
 
-  background: #f8fafc;
-
   border-radius: 10px;
-
-  border-left: 3px solid #2563eb;
-
-  color: #374151 !important;
-
-  line-height: 1.7;
-}
-
-
-/* =========================================
-   STATUT CONTACT
-========================================= */
-
-.contact-card p:nth-last-child(2) {
-  margin-top: 20px;
-
-  padding-top: 15px;
-
-  border-top: 1px solid #e5e7eb;
 
   font-weight: 600;
 }
 
+.approved-message p {
+  margin: 8px 0 0;
 
-/* =========================================
-   AUCUN ÉLÉMENT
-========================================= */
+  color: #166534;
 
-.appointments-section > p,
-.contacts-section > p {
+  font-size: 14px;
+}
+
+/* =========================================================
+   MESSAGE DEVIS REFUSÉ
+========================================================= */
+
+.rejected-message {
+  width: 100%;
+
+  background: #fef2f2;
+
+  border: 1px solid #fecaca;
+
+  color: #b91c1c;
+
+  padding: 15px;
+
+  border-radius: 10px;
+
+  font-weight: 600;
+}
+
+/* =========================================================
+   CHARGEMENT
+========================================================= */
+
+.loading-message {
+  text-align: center;
+
   padding: 25px;
 
-  margin: 0;
+  font-size: 17px;
 
-  background: #ffffff;
+  color: #6b7280;
+}
+
+/* =========================================================
+   MESSAGE VIDE
+========================================================= */
+
+.empty-message {
+  text-align: center;
+
+  padding: 35px;
+
+  background: #f9fafb;
 
   border-radius: 12px;
 
-  text-align: center;
-
   color: #6b7280;
 
-  box-shadow:
-    0 4px 15px rgba(0, 0, 0, 0.06);
+  font-size: 16px;
 }
 
+/* =========================================================
+   MESSAGE ERREUR
+========================================================= */
 
-/* =========================================
+.error-message {
+  text-align: center;
+
+  background: #fef2f2;
+
+  color: #b91c1c;
+
+  border: 1px solid #fecaca;
+
+  border-radius: 12px;
+
+  padding: 20px;
+
+  margin-bottom: 25px;
+
+  font-weight: 600;
+}
+
+/* =========================================================
+   BOUTON RÉESSAYER
+========================================================= */
+
+.error-message button {
+  margin-top: 15px;
+
+  padding: 10px 18px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: #ef4444;
+
+  color: white;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.error-message button:hover {
+  opacity: 0.9;
+}
+
+/* =========================================================
    TABLETTE
-========================================= */
+========================================================= */
 
 @media (max-width: 1000px) {
 
-  .dashboard {
-    padding: 30px;
+  .stats-container {
+    grid-template-columns:
+      repeat(2, 1fr);
   }
 
-
-  .dashboard-stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-
-  .appointments-list,
-  .contacts-list {
-    grid-template-columns: 1fr;
+  .quotes-list {
+    grid-template-columns:
+      1fr;
   }
 
 }
 
-
-/* =========================================
+/* =========================================================
    MOBILE
-========================================= */
+========================================================= */
 
-@media (max-width: 600px) {
+@media (max-width: 650px) {
 
   .dashboard {
-    padding: 20px;
+    padding: 15px;
   }
 
-
-  .dashboard > h1 {
-    font-size: 26px;
+  .dashboard-content h1 {
+    font-size: 25px;
 
     margin-bottom: 25px;
   }
 
-
-  .dashboard-stats {
-    grid-template-columns: 1fr;
+  .stats-container {
+    grid-template-columns:
+      1fr;
 
     gap: 15px;
-
-    margin-bottom: 35px;
   }
 
-
   .stat-card {
-    min-height: 110px;
-
     padding: 20px;
   }
 
-
-  .stat-card h3 {
-    font-size: 16px;
-  }
-
-
   .stat-card p {
-    font-size: 28px;
+    font-size: 32px;
   }
 
-
-  .appointments-section,
-  .contacts-section {
-    margin-bottom: 35px;
+  .quotes-section {
+    padding: 20px;
   }
 
-
-  .appointments-section h2,
-  .contacts-section h2 {
-    font-size: 23px;
+  .quotes-section h2 {
+    font-size: 21px;
   }
 
-
-  .appointments-list,
-  .contacts-list {
-    grid-template-columns: 1fr;
+  .quotes-list {
+    grid-template-columns:
+      1fr;
 
     gap: 18px;
   }
 
-
-  .appointment-card,
-  .contact-card {
-    padding: 20px;
+  .quote-card {
+    padding: 18px;
   }
 
-
-  .appointment-card h3,
-  .contact-card h3 {
-    font-size: 19px;
+  .quote-card h3 {
+    font-size: 18px;
   }
 
+  .quote-actions {
+    flex-direction: column;
+  }
 
-  .appointment-card p,
-  .contact-card p {
-    font-size: 14px;
+  .quote-actions button {
+    width: 100%;
   }
 
 }
