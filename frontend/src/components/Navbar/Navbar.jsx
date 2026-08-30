@@ -17,7 +17,7 @@ export default function Navbar() {
           🏠 Accueil
         </Link>
 
-        <Link to="/products">
+        <Link to="/">
           ☀️ Produits
         </Link>
 

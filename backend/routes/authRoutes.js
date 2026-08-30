@@ -6,6 +6,7 @@ const {
   register,
   login,
   updateUser,
+  changePassword,
   getUsers,
   deleteUser
 } = require("../controllers/authController");
@@ -25,6 +26,10 @@ router.get("/users", getUsers);
 
 // Modifier un utilisateur
 router.put("/:id", updateUser);
+
+
+// Changer le mot de passe
+router.put("/:id/password", changePassword);
 
 
 // Supprimer un utilisateur

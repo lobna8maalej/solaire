@@ -1,20 +1,20 @@
+
 import {
   Routes,
   Route,
-  Navigate,
+  Navigate
 } from "react-router-dom";
 
 import Layout from "../Layout";
 import AdminLayout from "../components/AdminLayout";
 
 // ============================
-// PAGES UTILISATEUR
+// PAGES CLIENT
 // ============================
 
 import Home from "../pages/Home/Home";
 import Products from "../pages/Products/Products";
 import Quote from "../pages/Quote/Quote";
-import Auth from "../pages/Auth/Auth";
 import Contact from "../pages/Contact/Contact";
 import Appointment from "../pages/Appointment/Appointment";
 import Payment from "../pages/Payment/Payment";
@@ -37,53 +37,93 @@ import PrivateRoute from "./PrivateRoute";
 
 
 export default function AppRoutes() {
+
   return (
+
     <Routes>
 
-      {/* =================================
-          PAGES UTILISATEUR
-          → Layout normal
-      ================================= */}
+      {/* ==========================================
+          PAGES CLIENT
+      ========================================== */}
 
       <Route element={<Layout />}>
 
-        {/* ACCUEIL */}
+        {/* ==========================================
+            ACCUEIL
+            PUBLIC
+        ========================================== */}
+
         <Route
           path="/"
           element={<Home />}
         />
 
-        {/* AUTHENTIFICATION */}
-        <Route
-          path="/auth"
-          element={<Auth />}
-        />
 
-        {/* PRODUITS */}
+        {/* ==========================================
+            PRODUITS
+            PRIVÉ
+        ========================================== */}
+
         <Route
           path="/products"
-          element={<Products />}
+          element={
+            <PrivateRoute>
+              <Products />
+            </PrivateRoute>
+          }
         />
 
-        {/* DEVIS */}
+
+        {/* ==========================================
+            DEVIS
+            PRIVÉ
+        ========================================== */}
+
         <Route
           path="/quote"
-          element={<Quote />}
+          element={
+            <PrivateRoute>
+              <Quote />
+            </PrivateRoute>
+          }
         />
 
-        {/* CONTACT */}
+
+        {/* ==========================================
+            CONTACT
+            PRIVÉ
+        ========================================== */}
+
         <Route
           path="/contact"
-          element={<Contact />}
+          element={
+            <PrivateRoute>
+              <Contact />
+            </PrivateRoute>
+          }
         />
 
-        {/* RENDEZ-VOUS */}
+
+        {/* ==========================================
+            RENDEZ-VOUS
+            PRIVÉ
+        ========================================== */}
+
         <Route
           path="/appointments"
-          element={<Appointment />}
+          element={
+            <PrivateRoute>
+              <Appointment />
+            </PrivateRoute>
+          }
         />
 
-        {/* MES DEVIS */}
+
+        {/* ==========================================
+            MES DEVIS
+            PRIVÉ
+        ========================================== */}
+
         <Route
           path="/my-quotes"
           element={
@@ -93,7 +133,12 @@ export default function AppRoutes() {
           }
         />
 
-        {/* PAIEMENT */}
+
+        {/* ==========================================
+            PAIEMENT
+            PRIVÉ
+        ========================================== */}
+
         <Route
           path="/payment/:quoteId"
           element={
@@ -106,15 +151,15 @@ export default function AppRoutes() {
       </Route>
 
 
-      {/* =================================
-          PAGES ADMIN
-          → AdminLayout
-          → PRIVÉES
-      ================================= */}
+      {/* ==========================================
+          ESPACE ADMIN
+          PRIVÉ
+      ========================================== */}
 
       <Route element={<AdminLayout />}>
 
         {/* DASHBOARD */}
+
         <Route
           path="/dashboard"
           element={
@@ -124,7 +169,9 @@ export default function AppRoutes() {
           }
         />
 
+
         {/* CONTACTS */}
+
         <Route
           path="/dashboard-contacts"
           element={
@@ -134,7 +181,9 @@ export default function AppRoutes() {
           }
         />
 
+
         {/* RENDEZ-VOUS */}
+
         <Route
           path="/dashboard-appointments"
           element={
@@ -144,7 +193,9 @@ export default function AppRoutes() {
           }
         />
 
+
         {/* PAIEMENTS */}
+
         <Route
           path="/dashboard-payments"
           element={
@@ -157,9 +208,9 @@ export default function AppRoutes() {
       </Route>
 
 
-      {/* =================================
+      {/* ==========================================
           URL INCONNUE
-      ================================= */}
+      ========================================== */}
 
       <Route
         path="*"
@@ -172,5 +223,7 @@ export default function AppRoutes() {
       />
 
     </Routes>
+
   );
+
 }

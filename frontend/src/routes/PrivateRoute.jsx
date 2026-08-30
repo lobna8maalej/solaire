@@ -6,7 +6,7 @@ export default function PrivateRoute({ children }) {
   if (!token) {
     console.log("❌ Aucun token → redirection vers /auth");
 
-    return <Navigate to="/auth" replace />;
+    return <Navigate to="/" replace />;
   }
 
   console.log("✅ Token trouvé → accès autorisé");
